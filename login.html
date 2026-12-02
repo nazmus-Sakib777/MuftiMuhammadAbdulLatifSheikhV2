@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>অ্যাডমিন লগইন — মুফতি আব্দুল লতিফ শেখ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Cinzel:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{height:100%;}
+body{
+  font-family:'Noto Serif Bengali',serif;
+  min-height:100svh;
+  min-height:100vh;
+  display:flex;align-items:flex-start;justify-content:center;
+  background:linear-gradient(135deg,#071e18 0%,#0a4a3a 50%,#071e18 100%);
+  position:relative;overflow-x:hidden;overflow-y:auto;
+  padding:2rem 1rem;
+}
+.geo{position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.5' stroke-opacity='0.1'%3E%3Cpolygon points='40,4 76,22 76,58 40,76 4,58 4,22'/%3E%3C/g%3E%3C/svg%3E");background-size:80px;pointer-events:none;z-index:0;}
+.card{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(201,162,39,0.25);border-radius:20px;
+  padding:2.5rem 2rem;width:100%;max-width:420px;position:relative;z-index:1;
+  backdrop-filter:blur(20px);box-shadow:0 24px 80px rgba(0,0,0,0.5);
+  margin:auto;
+}
+.logo-wrap{text-align:center;margin-bottom:1.75rem;}
+.emblem{width:62px;height:62px;background:linear-gradient(135deg,#c9a227,#e4b84a);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 0.85rem;
+  font-family:'Amiri',serif;font-size:1.8rem;color:#0a4a3a;font-weight:700;
+  box-shadow:0 4px 24px rgba(201,162,39,0.4);}
+.site-name{font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:0.2rem;}
+.site-sub{font-family:'Cinzel',serif;font-size:0.56rem;color:#c9a227;letter-spacing:0.18em;text-transform:uppercase;}
+.panel-label{font-family:'Cinzel',serif;font-size:0.62rem;color:rgba(255,255,255,0.45);
+  letter-spacing:0.2em;text-transform:uppercase;text-align:center;margin-bottom:1.5rem;
+  padding-bottom:1rem;border-bottom:1px solid rgba(201,162,39,0.15);}
+.fg{margin-bottom:1rem;}
+.lbl{display:block;font-size:0.78rem;color:rgba(255,255,255,0.7);margin-bottom:0.35rem;font-weight:600;}
+.inp-wrap{position:relative;}
+.inp{width:100%;background:rgba(255,255,255,0.07);border:1.5px solid rgba(201,162,39,0.2);
+  border-radius:10px;padding:0.68rem 2.7rem 0.68rem 0.95rem;color:#fff;
+  font-family:'Noto Serif Bengali',serif;font-size:0.86rem;outline:none;transition:border-color 0.2s;}
+.inp:focus{border-color:rgba(201,162,39,0.6);background:rgba(255,255,255,0.1);}
+.inp::placeholder{color:rgba(255,255,255,0.3);}
+.inp-icon{position:absolute;right:0.8rem;top:50%;transform:translateY(-50%);
+  color:rgba(255,255,255,0.35);font-size:0.85rem;cursor:pointer;transition:color 0.2s;padding:0.3rem;}
+.inp-icon:hover{color:rgba(201,162,39,0.7);}
+.role-row{display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;margin-bottom:1.25rem;}
+.role-btn{background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.12);
+  border-radius:9px;padding:0.5rem 0.4rem;text-align:center;cursor:pointer;transition:all 0.2s;color:rgba(255,255,255,0.6);font-family:'Noto Serif Bengali',serif;font-size:0.72rem;}
+.role-btn.sel{background:rgba(201,162,39,0.15);border-color:rgba(201,162,39,0.5);color:#e4b84a;}
+.role-btn i{display:block;font-size:1rem;margin-bottom:0.25rem;}
+.remember{display:flex;align-items:center;gap:0.5rem;margin-bottom:1.25rem;cursor:pointer;}
+.remember input{accent-color:#c9a227;width:14px;height:14px;}
+.remember span{font-size:0.76rem;color:rgba(255,255,255,0.6);}
+.btn-login{width:100%;background:linear-gradient(135deg,#c9a227,#e4b84a);color:#0a4a3a;
+  border:none;border-radius:50px;padding:0.8rem;font-family:'Noto Serif Bengali',serif;
+  font-size:0.92rem;font-weight:700;cursor:pointer;transition:all 0.25s;
+  display:flex;align-items:center;justify-content:center;gap:0.5rem;
+  box-shadow:0 4px 20px rgba(201,162,39,0.4);position:relative;min-height:46px;}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,162,39,0.5);}
+.btn-login:active{transform:scale(0.98);}
+.btn-login.loading{opacity:0.85;pointer-events:none;}
+.err-msg{background:rgba(220,38,38,0.15);border:1px solid rgba(220,38,38,0.35);
+  border-radius:9px;padding:0.6rem 0.9rem;font-size:0.78rem;color:#fca5a5;
+  margin-bottom:0.9rem;display:none;align-items:flex-start;gap:0.5rem;line-height:1.5;}
+.err-msg.show{display:flex;}
+.back-link{text-align:center;margin-top:1.35rem;}
+.back-link a{font-size:0.76rem;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s;}
+.back-link a:hover{color:#c9a227;}
+.demo-creds{background:rgba(201,162,39,0.08);border:1px solid rgba(201,162,39,0.18);
+  border-radius:10px;padding:0.8rem 0.95rem;margin-top:1.1rem;}
+.demo-title{font-family:'Cinzel',serif;font-size:0.56rem;color:rgba(201,162,39,0.7);
+  letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.45rem;}
+.demo-row{display:flex;justify-content:space-between;gap:0.5rem;font-size:0.72rem;margin-bottom:0.2rem;flex-wrap:wrap;}
+.demo-row .key{color:rgba(255,255,255,0.45);flex-shrink:0;}
+.demo-row .val{color:rgba(201,162,39,0.8);font-weight:600;cursor:pointer;font-family:monospace;word-break:break-all;}
+.demo-row .val:hover{color:#e4b84a;text-decoration:underline;}
+.spin{width:16px;height:16px;border:2px solid rgba(10,74,58,0.3);border-top-color:#0a4a3a;
+  border-radius:50%;animation:sp 0.7s linear infinite;display:none;}
+.btn-login.loading .spin{display:block;}
+.btn-login.loading .btn-txt{display:none;}
+@keyframes sp{to{transform:rotate(360deg);}}
+
+/* CRITICAL: keep card scrollable into view on mobile when keyboard opens / error shows */
+@media (max-width:480px){
+  body{align-items:flex-start;padding:1.25rem 0.85rem 3rem;}
+  .card{padding:1.85rem 1.4rem;border-radius:16px;}
+  .emblem{width:54px;height:54px;font-size:1.55rem;}
+  .role-row{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="geo"></div>
+<div class="card" id="login-card">
+  <div class="logo-wrap">
+    <div class="emblem">م</div>
+    <div class="site-name">মুফতি মুহাম্মদ আব্দুল লতিফ শেখ</div>
+    <div class="site-sub">Admin Control Panel</div>
+  </div>
+  <div class="panel-label">🔐 নিরাপদ লগইন</div>
+
+  <div class="err-msg" id="err-msg"><i class="fas fa-exclamation-circle" style="margin-top:0.15rem;"></i><span id="err-txt">ভুল ইমেইল বা পাসওয়ার্ড</span></div>
+
+  <div class="fg">
+    <label class="lbl">ইমেইল / ইউজারনেম</label>
+    <div class="inp-wrap">
+      <input class="inp" type="text" id="email" placeholder="admin@latif-shaikh.com" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false">
+      <i class="fas fa-envelope inp-icon"></i>
+    </div>
+  </div>
+  <div class="fg">
+    <label class="lbl">পাসওয়ার্ড</label>
+    <div class="inp-wrap">
+      <input class="inp" type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+      <i class="fas fa-eye inp-icon" id="toggle-pw" onclick="togglePw()"></i>
+    </div>
+  </div>
+
+  <button class="btn-login" id="login-btn" onclick="doLogin()" type="button">
+    <div class="spin"></div>
+    <span class="btn-txt"><i class="fas fa-sign-in-alt"></i> লগইন করুন</span>
+  </button>
+
+  <div class="back-link"><a href="index.html"><i class="fas fa-arrow-left" style="margin-right:0.3rem;"></i>ওয়েবসাইটে ফিরে যান</a></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+function togglePw(){
+  const pw=document.getElementById('password'), ic=document.getElementById('toggle-pw');
+  if(pw.type==='password'){pw.type='text';ic.className='fas fa-eye-slash inp-icon';}
+  else{pw.type='password';ic.className='fas fa-eye inp-icon';}
+}
+function showErr(msg){
+  document.getElementById('err-txt').textContent=msg;
+  const box=document.getElementById('err-msg'); box.classList.add('show');
+  // keep the error AND the login button on screen (mobile fix)
+  requestAnimationFrame(()=>{ document.getElementById('login-btn').scrollIntoView({behavior:'smooth',block:'center'}); });
+}
+function hideErr(){document.getElementById('err-msg').classList.remove('show');}
+
+let failCount=0, lockUntil=0;
+async function doLogin(){
+  hideErr();
+  const now=Date.now();
+  if(now<lockUntil){ showErr('অনেকবার ভুল হয়েছে। '+Math.ceil((lockUntil-now)/1000)+' সেকেন্ড পরে আবার চেষ্টা করুন।'); return; }
+  const email=document.getElementById('email').value.trim();
+  const pass=document.getElementById('password').value;
+  if(!email||!pass){ showErr('ইমেইল ও পাসওয়ার্ড দিন'); return; }
+  if(!SiteDB.configured){ showErr('সাইট এখনো সেটআপ হয়নি (config.js এ Supabase URL/key বসানো হয়নি)।'); return; }
+  const btn=document.getElementById('login-btn'); btn.classList.add('loading');
+  try{
+    const res=await SiteDB.login(email,pass);
+    if(res.ok){ window.location.href='admin.html'; return; }
+    btn.classList.remove('loading');
+    if(res.reason==='inactive'){ showErr('আপনার অ্যাকাউন্ট এখনো সক্রিয় করা হয়নি। সুপার অ্যাডমিনকে জানান।'); return; }
+    failCount++; if(failCount>=5){ lockUntil=Date.now()+30000; failCount=0; }
+    showErr('ভুল ইমেইল বা পাসওয়ার্ড। আবার চেষ্টা করুন।');
+    document.getElementById('password').value=''; document.getElementById('password').focus();
+  }catch(e){
+    btn.classList.remove('loading'); console.error(e);
+    showErr('লগইন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।');
+  }
+}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('email').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('password').focus();});
+window.addEventListener('load',async()=>{ try{ if(await SiteDB.getSession()) window.location.href='admin.html'; }catch(e){} });
+if(window.visualViewport){ window.visualViewport.addEventListener('resize',()=>{ const a=document.activeElement; if(a&&a.tagName==='INPUT') setTimeout(()=>a.scrollIntoView({block:'center',behavior:'smooth'}),80); }); }
+</script>
+</body>
+</html>

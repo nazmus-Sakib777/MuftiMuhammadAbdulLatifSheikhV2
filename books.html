@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>বইসমূহ — মুফতি আব্দুল লতিফ শেখ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Cinzel:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{--em:#0a4a3a;--em2:#0d5c49;--em3:#1a7a5e;--emp:#e8f5f0;--gd:#c9a227;--gdl:#e4b84a;--bg:#f7f3ec;--bgd:#ede8df;--wh:#fff;--td:#1a1a2e;--tm:#3d3d56;--tl:#6b7280;--rad:14px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Serif Bengali',serif;background:var(--bg);color:var(--td);}
+.top-nav{background:var(--em);padding:.75rem 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.nav-brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;}
+.nav-emblem{width:36px;height:36px;background:linear-gradient(135deg,var(--gd),var(--gdl));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:1.1rem;color:var(--em);font-weight:700;}
+.nav-name{font-size:.8rem;font-weight:700;color:#fff;}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;padding:.35rem .65rem;border-radius:7px;display:inline-block;}
+.nav-links a:hover,.nav-links a.act{background:rgba(201,162,39,.15);color:var(--gdl);}
+.page-hero{background:linear-gradient(135deg,var(--em),var(--em2));padding:2.5rem 0 1.75rem;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.4' stroke-opacity='0.12'%3E%3Cpolygon points='30,2 58,16 58,44 30,58 2,44 2,16'/%3E%3C/g%3E%3C/svg%3E");background-size:60px;}
+.ph-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.2em;color:var(--gdl);text-transform:uppercase;display:block;margin-bottom:.5rem;}
+.ph-title{font-size:clamp(1.4rem,4vw,2.1rem);font-weight:700;color:#fff;margin-bottom:.4rem;}
+.ph-sub{font-size:.84rem;color:rgba(255,255,255,.7);}
+.bc{background:var(--wh);padding:.5rem 0;border-bottom:1px solid var(--bgd);font-size:.74rem;}
+.bc a{color:var(--em);text-decoration:none;}
+.filter-section{padding:1.3rem 0;background:var(--wh);border-bottom:1px solid var(--bgd);}
+.filter-row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;}
+.fsearch{display:flex;align-items:center;gap:.5rem;background:var(--bg);border:1.5px solid var(--bgd);border-radius:10px;padding:.5rem .9rem;flex:1;min-width:180px;}
+.fsearch input{border:none;background:none;outline:none;font-size:.82rem;color:var(--td);width:100%;}
+.fsearch:focus-within{border-color:var(--gd);}
+.fselect{border:1.5px solid var(--bgd);border-radius:10px;padding:.48rem .75rem;font-size:.8rem;color:var(--td);background:var(--bg);outline:none;cursor:pointer;}
+.books-section{padding:2rem 0;}
+.count-bar{font-size:.8rem;color:var(--tl);margin-bottom:1.1rem;}
+.book-card{background:var(--wh);border-radius:var(--rad);overflow:hidden;box-shadow:0 3px 18px rgba(0,0,0,.07);transition:all .3s;border:1px solid rgba(0,0,0,.05);height:100%;}
+.book-card:hover{transform:translateY(-6px);box-shadow:0 10px 36px rgba(10,74,58,.16);}
+.book-cover{height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.1rem;position:relative;overflow:hidden;}
+.book-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.4));}
+.cover-ar{font-family:'Amiri',serif;font-size:1.3rem;color:rgba(255,255,255,.9);direction:rtl;text-align:center;position:relative;z-index:1;margin-bottom:.35rem;}
+.cover-bn{font-size:.8rem;color:rgba(255,255,255,.85);text-align:center;position:relative;z-index:1;font-weight:600;}
+.book-body{padding:1.2rem;}
+.book-title{font-size:.94rem;font-weight:700;color:var(--td);margin-bottom:.25rem;line-height:1.4;}
+.book-title-ar{font-family:'Amiri',serif;font-size:.88rem;color:var(--tl);direction:rtl;margin-bottom:.6rem;}
+.book-desc{font-size:.78rem;color:var(--tl);line-height:1.65;margin-bottom:.85rem;}
+.book-meta{display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:.85rem;font-size:.71rem;}
+.bm-item{display:flex;align-items:center;gap:.28rem;color:var(--tl);}
+.bm-item i{color:var(--gd);font-size:.66rem;}
+.btn-book{display:inline-flex;align-items:center;gap:.36rem;padding:.48rem .95rem;border-radius:50px;font-size:.76rem;font-weight:600;cursor:pointer;border:none;width:100%;justify-content:center;}
+.btn-book-p{background:linear-gradient(135deg,var(--em),var(--em2));color:var(--gdl);}
+.btn-book-p:hover{box-shadow:0 4px 16px rgba(10,74,58,.38);color:var(--gdl);}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:1rem;}
+.modal-bg.open{display:flex;}
+.modal-box{background:var(--wh);border-radius:var(--rad);width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.modal-header{background:linear-gradient(135deg,var(--em),var(--em2));padding:1.25rem 1.4rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.modal-header-ar{font-family:'Amiri',serif;font-size:1.2rem;color:var(--gdl);direction:rtl;display:block;margin-bottom:.3rem;}
+.modal-header-title{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.2rem;}
+.modal-header-sub{font-size:.74rem;color:rgba(255,255,255,.65);}
+.modal-close{background:rgba(255,255,255,.15);border:none;width:28px;height:28px;border-radius:7px;color:#fff;cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.modal-body{padding:1.4rem;}
+.mb-section{margin-bottom:1.2rem;}
+.mb-section-title{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gd);margin-bottom:.55rem;padding-bottom:.35rem;border-bottom:1px solid var(--bgd);}
+.mb-section p{font-size:.85rem;color:var(--tm);line-height:1.8;}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:.32rem;}
+.toc-list li{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--tm);padding:.32rem .55rem;border-radius:7px;background:var(--bg);}
+.toc-list li i{color:var(--gd);font-size:.66rem;flex-shrink:0;}
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.5rem;}
+.dl-btn{display:flex;align-items:center;gap:.45rem;padding:.7rem .9rem;border-radius:10px;font-size:.8rem;font-weight:600;cursor:pointer;border:none;justify-content:center;}
+.dl-primary{background:linear-gradient(135deg,var(--em),var(--em2));color:var(--gdl);}
+.dl-primary:hover{box-shadow:0 4px 16px rgba(10,74,58,.38);color:var(--gdl);}
+.dl-green{background:linear-gradient(135deg,#1a6b3a,#25a35a);color:#fff;}
+.dl-green:hover{box-shadow:0 4px 16px rgba(26,107,58,.38);color:#fff;}
+.dl-outline{background:none;border:1.5px solid var(--bgd);color:var(--tm);}
+.dl-outline:hover{border-color:var(--em);color:var(--em);}
+.dl-disabled{opacity:0.5;cursor:not-allowed;}
+.na-msg{background:#fef3c7;border:1px solid #fde68a;border-radius:9px;padding:.7rem .9rem;font-size:.78rem;color:#92400e;margin-top:.7rem;display:none;}
+.na-msg.show{display:block;}
+.no-result{text-align:center;padding:2.5rem 1rem;color:var(--tl);}
+.no-result i{font-size:2.5rem;margin-bottom:.85rem;color:var(--bgd);}
+.pdf-viewer{width:100%;height:70vh;border:none;border-radius:9px;background:var(--bg);}
+@media(max-width:576px){.dl-grid{grid-template-columns:1fr;}.modal-body{padding:1rem;}.modal-header{padding:1rem;}.filter-row{flex-direction:column;align-items:stretch;}.fsearch{min-width:unset;}.pdf-viewer{height:55vh;}}
+</style>
+</head>
+<body>
+<nav class="top-nav"><div class="container"><div class="nav-inner">
+  <a href="index.html" class="nav-brand"><div class="nav-emblem">م</div><span class="nav-name">মুফতি আব্দুল লতিফ শেখ</span></a>
+  <div class="nav-links"><a href="index.html">হোম</a><a href="fatwa-archive.html">দারুল ইফতা</a><a href="books.html" class="act">বইসমূহ</a><a href="index.html#contact">যোগাযোগ</a></div>
+</div></div></nav>
+
+<div class="page-hero"><div class="container">
+  <span class="ph-label">প্রকাশনা</span>
+  <h1 class="ph-title">বই ও গ্রন্থসমূহ</h1>
+  <p class="ph-sub">ইসলামি জ্ঞানের বিভিন্ন শাখায় রচিত মূল্যবান গ্রন্থসমূহ</p>
+</div></div>
+<div class="bc"><div class="container"><a href="index.html">হোম</a> &rsaquo; <span>বইসমূহ</span></div></div>
+
+<div class="filter-section"><div class="container"><div class="filter-row">
+  <div class="fsearch"><i class="fas fa-search" style="color:var(--tl);"></i><input type="text" id="bsearch" placeholder="বই খুঁজুন..." oninput="renderBooks()"></div>
+  <select class="fselect" id="bsort" onchange="renderBooks()"><option value="new">সর্বশেষ</option><option value="old">পুরনো প্রথমে</option><option value="az">বর্ণানুক্রম</option></select>
+</div></div></div>
+
+<div class="books-section"><div class="container">
+  <div class="count-bar" id="count-bar"></div>
+  <div class="row g-4" id="books-grid"></div>
+</div></div>
+
+<div class="modal-bg" id="book-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+const COVERS=['linear-gradient(135deg,#0a4a3a,#1a7a5e)','linear-gradient(135deg,#7c4c00,#c9a227)','linear-gradient(135deg,#2c1654,#6b35a3)','linear-gradient(135deg,#1a2e4a,#2d5a8e)','linear-gradient(135deg,#4a1a0a,#a33d1a)','linear-gradient(135deg,#1a3a1a,#3a7a3a)'];
+
+let db;
+function init(){
+  db=SiteDB.get();
+  if(!db.books || db.books.length===0){
+    toast('বই ডেটা পাওয়া যায়নি, ডিফল্ট ডেটা লোড করা হচ্ছে...');
+  }
+  renderBooks();
+  const params=new URLSearchParams(location.search);
+  if(params.get('book')) setTimeout(()=>openBook(parseInt(params.get('book'))), 150);
+}
+
+function renderBooks(){
+  db=SiteDB.get();
+  let data=[...(db.books||[])];
+  const q=document.getElementById('bsearch').value.toLowerCase();
+  const sort=document.getElementById('bsort').value;
+  data=data.filter(b=>b.status==='published'||!b.status);
+  if(q) data=data.filter(b=>(b.title_bn+(b.title_ar||'')+(b.desc||'')).toLowerCase().includes(q));
+  if(sort==='old') data=data.reverse();
+  else if(sort==='az') data=data.sort((a,b)=>a.title_bn.localeCompare(b.title_bn,'bn'));
+  document.getElementById('count-bar').textContent=`মোট ${esc(data.length)}টি বই পাওয়া গেছে`;
+  if(!data.length){
+    document.getElementById('books-grid').innerHTML=`<div class="col-12"><div class="no-result"><i class="fas fa-book"></i><h4 style="font-size:.95rem;font-weight:600;color:var(--tm);margin-bottom:.5rem;">কোনো বই পাওয়া যায়নি</h4><p style="font-size:.82rem;">অন্য শব্দ দিয়ে অনুসন্ধান করুন</p></div></div>`;
+    return;
+  }
+  document.getElementById('books-grid').innerHTML=data.map((b,i)=>`
+    <div class="col-sm-6 col-lg-4 col-xl-3"><div class="book-card">
+      <div class="book-cover" style="background:${COVERS[(b.cover_color!=null?b.cover_color:b.id)%COVERS.length]}">
+        <span class="cover-ar">${esc(b.title_ar||'')}</span><span class="cover-bn">${esc(b.title_bn)}</span>
+      </div>
+      <div class="book-body">
+        <div class="book-title">${esc(b.title_bn)}</div>
+        <div class="book-title-ar">${esc(b.title_ar||'')}</div>
+        <p class="book-desc">${esc((b.desc||'').substring(0,95))}${(b.desc||'').length>95?'...':''}</p>
+        <div class="book-meta">
+          <span class="bm-item"><i class="fas fa-layer-group"></i>${esc(b.edition||'-')} সংস্করণ</span>
+          <span class="bm-item"><i class="fas fa-file-alt"></i>${b.pages||0} পৃষ্ঠা</span>
+          <span class="bm-item"><i class="fas fa-calendar"></i>${esc(b.year||'')}</span>
+        </div>
+        <button class="btn-book btn-book-p" onclick="openBook(${esc(b.id)})"><i class="fas fa-book-open"></i>বিস্তারিত দেখুন</button>
+      </div>
+    </div></div>`).join('');
+}
+
+/* CRITICAL FIX: actually render working read-online + PDF actions based on what admin uploaded */
+function openBook(id){
+  db=SiteDB.get();
+  const b=db.books.find(x=>x.id===id);
+  if(!b){ toast('বইটি খুঁজে পাওয়া যায়নি','info'); return; }
+  const toc=b.toc||[];
+  const pdfUrl = safeUrl(b.pdf_url), readUrl = safeUrl(b.read_url);
+  const hasPdf = !!pdfUrl;
+  const hasRead = !!readUrl;
+
+  document.getElementById('modal-box').innerHTML=`
+    <div class="modal-header">
+      <div>
+        <span class="modal-header-ar">${esc(b.title_ar||'')}</span>
+        <div class="modal-header-title">${esc(b.title_bn)}</div>
+        <div class="modal-header-sub">${esc(b.edition||'')} সংস্করণ · ${esc(b.pages||'')} পৃষ্ঠা · ${esc(b.year||'')}</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="mb-section">
+        <div class="mb-section-title"><i class="fas fa-info-circle"></i> বইয়ের পরিচিতি</div>
+        <p>${esc(b.desc||'বিবরণ পাওয়া যায়নি।')}</p>
+      </div>
+      ${toc.length?`<div class="mb-section"><div class="mb-section-title"><i class="fas fa-list-ol"></i> বিষয়সূচি (নমুনা)</div>
+      <ul class="toc-list">${toc.map((t,i)=>`<li><i class="fas fa-chevron-right"></i>${i+1}. ${esc(t)}</li>`).join('')}</ul></div>`:''}
+      <div class="mb-section" id="reader-section" style="display:none;">
+        <div class="mb-section-title"><i class="fas fa-book-reader"></i> অনলাইন রিডার</div>
+        <iframe class="pdf-viewer" id="pdf-frame" src=""></iframe>
+      </div>
+      <div class="mb-section">
+        <div class="mb-section-title"><i class="fas fa-download"></i> ডাউনলোড ও পড়ুন</div>
+        <div class="dl-grid">
+          <button class="dl-btn ${hasRead?'dl-primary':'dl-outline dl-disabled'}" onclick="${hasRead?`readOnline(${Number(b.id)})`:`showNA()`}"><i class="fas fa-book-open"></i> অনলাইনে পড়ুন</button>
+          <a class="dl-btn ${hasPdf?'dl-green':'dl-outline dl-disabled'}" ${hasPdf?`href="${esc(pdfUrl)}" target="_blank" rel="noopener noreferrer" download`:''} onclick="${hasPdf?'':'showNA();return false;'}"><i class="fas fa-file-pdf"></i> PDF ডাউনলোড</a>
+          <button class="dl-btn dl-outline" onclick="sharebook(${esc(b.id)})"><i class="fas fa-share-alt"></i> শেয়ার করুন</button>
+          <button class="dl-btn dl-outline" onclick="window.print()"><i class="fas fa-print"></i> প্রিন্ট</button>
+        </div>
+        <div class="na-msg" id="na-msg"><i class="fas fa-info-circle" style="margin-right:.4rem;"></i>এই বইটির ডিজিটাল সংস্করণ এখনো অ্যাডমিন প্যানেল থেকে যোগ করা হয়নি। আপডেটের জন্য <a href="index.html#contact" style="color:var(--em);font-weight:600;">যোগাযোগ করুন</a>।</div>
+      </div>
+      <div class="mb-section" style="margin-bottom:0;">
+        <div class="mb-section-title"><i class="fas fa-info"></i> প্রকাশনা তথ্য</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.78rem;">
+          <div style="background:var(--bg);padding:.55rem .7rem;border-radius:8px;"><span style="color:var(--tl);">লেখক</span><div style="font-weight:600;color:var(--td);font-size:.8rem;">মুফতি মুহাম্মদ আব্দুল লতিফ শেখ</div></div>
+          <div style="background:var(--bg);padding:.55rem .7rem;border-radius:8px;"><span style="color:var(--tl);">সংস্করণ</span><div style="font-weight:600;color:var(--td);">${esc(b.edition||'-')}</div></div>
+          <div style="background:var(--bg);padding:.55rem .7rem;border-radius:8px;"><span style="color:var(--tl);">পৃষ্ঠাসংখ্যা</span><div style="font-weight:600;color:var(--td);">${esc(b.pages||'-')}</div></div>
+          <div style="background:var(--bg);padding:.55rem .7rem;border-radius:8px;"><span style="color:var(--tl);">প্রকাশ সাল</span><div style="font-weight:600;color:var(--td);">${esc(b.year||'-')}</div></div>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('book-modal').classList.add('open');
+  SiteDB.incrementView('books', id);
+}
+
+function readOnline(id){
+  const book=SiteDB.get().books.find(x=>x.id===id);
+  const url=book?safeUrl(book.read_url):'';
+  if(!url){ showNA(); return; }
+  const sec=document.getElementById('reader-section');
+  document.getElementById('pdf-frame').src = url;
+  sec.style.display='block';
+  sec.scrollIntoView({behavior:'smooth'});
+}
+function showNA(){ document.getElementById('na-msg').classList.add('show'); }
+function sharebook(id){
+  const url=location.origin+location.pathname+'?book='+id;
+  if(navigator.share){navigator.share({title:'বই',url});}
+  else{navigator.clipboard?.writeText(url);toast('লিংক কপি হয়েছে!');}
+}
+function closeModal(){
+  document.getElementById('book-modal').classList.remove('open');
+  const frame=document.getElementById('pdf-frame'); if(frame) frame.src='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+function toast(msg){
+  let w=document.getElementById('toast-wrap');
+  if(!w){ w=document.createElement('div'); w.id='toast-wrap'; w.style.cssText='position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%);z-index:9999;'; document.body.appendChild(w); }
+  const t=document.createElement('div');
+  t.style.cssText='background:var(--em);color:#fff;padding:.55rem 1.2rem;border-radius:50px;font-size:.8rem;box-shadow:0 4px 20px rgba(0,0,0,.25);';
+  t.innerHTML=`<i class="fas fa-info-circle" style="color:var(--gd);margin-right:.4rem;"></i>${msg}`;
+  w.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300);},3000);
+}
+
+SiteDB.init().then(init);
+</script>
+</body>
+</html>

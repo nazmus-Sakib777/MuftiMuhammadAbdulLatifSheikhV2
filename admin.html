@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Dashboard — মুফতি আব্দুল লতিফ শেখ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Cinzel:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{--em:#0a4a3a;--em2:#0d5c49;--em3:#1a7a5e;--emp:#e8f5f0;--gd:#c9a227;--gdl:#e4b84a;--sb:#071e18;--sw:255px;--sc:68px;--th:60px;--bg:#f0f4f3;--card:#fff;--td:#1a2e28;--tm:#4a5e58;--tl:#8a9e98;--bd:#e2ece9;--rad:14px;--rsm:8px;--sh:0 2px 16px rgba(10,74,58,.07);--shm:0 6px 30px rgba(10,74,58,.12);--tr:.3s cubic-bezier(.4,0,.2,1);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Noto Serif Bengali',serif;background:var(--bg);color:var(--td);display:flex;}
+#sb{width:var(--sw);height:100vh;background:var(--sb);display:flex;flex-direction:column;position:fixed;left:0;top:0;z-index:200;transition:width var(--tr),transform var(--tr);overflow:hidden;}
+#sb.col{width:var(--sc);}
+.sl-logo{display:flex;align-items:center;gap:.7rem;padding:1rem;border-bottom:1px solid rgba(255,255,255,.06);min-height:var(--th);flex-shrink:0;overflow:hidden;white-space:nowrap;}
+.logo-em{width:36px;height:36px;background:linear-gradient(135deg,var(--gd),var(--gdl));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:1.15rem;color:var(--em);font-weight:700;flex-shrink:0;}
+.logo-ti{font-size:.72rem;font-weight:700;color:#fff;white-space:nowrap;display:block;}
+.logo-su{font-family:'Cinzel',serif;font-size:.5rem;color:var(--gd);letter-spacing:.14em;text-transform:uppercase;display:block;}
+.slbl{font-family:'Cinzel',serif;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.22);padding:1.05rem 1.05rem .32rem;white-space:nowrap;overflow:hidden;}
+#sb.col .slbl{opacity:0;}
+.snav{flex:1;overflow-y:auto;overflow-x:hidden;padding:.35rem 0;}
+.sl-btn{display:flex;align-items:center;gap:.75rem;padding:.58rem 1.05rem;color:rgba(255,255,255,.58);text-decoration:none;font-size:.79rem;cursor:pointer;border:none;background:none;width:100%;text-align:left;white-space:nowrap;overflow:hidden;position:relative;}
+.sl-btn:hover{color:#fff;background:rgba(255,255,255,.05);}
+.sl-btn.act{color:var(--gd);background:rgba(201,162,39,.1);}
+.sl-btn.act::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gd);}
+.sl-ic{width:18px;text-align:center;font-size:.85rem;flex-shrink:0;}
+.sl-bdg{margin-left:auto;background:var(--gd);color:var(--em);font-size:.56rem;font-weight:700;padding:.07rem .4rem;border-radius:50px;flex-shrink:0;}
+#sb.col .sl-bdg,#sb.col .sl-lb{display:none;}
+.sfoot{border-top:1px solid rgba(255,255,255,.06);padding:.8rem 1.05rem;display:flex;align-items:center;gap:.65rem;overflow:hidden;}
+.uav{width:32px;height:32px;background:linear-gradient(135deg,var(--em3),var(--em));border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gdl);font-size:.78rem;flex-shrink:0;}
+.unm{font-size:.72rem;font-weight:600;color:#fff;white-space:nowrap;}
+.url2{font-size:.6rem;color:rgba(255,255,255,.38);}
+#main{margin-left:var(--sw);width:calc(100% - var(--sw));height:100vh;display:flex;flex-direction:column;transition:margin-left var(--tr),width var(--tr);overflow:hidden;}
+#main.exp{margin-left:var(--sc);width:calc(100% - var(--sc));}
+#tb{height:var(--th);background:var(--card);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 1.2rem;gap:.8rem;flex-shrink:0;box-shadow:0 1px 6px rgba(0,0,0,.04);flex-wrap:nowrap;}
+.tb-tog{background:none;border:none;color:var(--tm);font-size:1rem;cursor:pointer;padding:.3rem .45rem;border-radius:var(--rsm);}
+.tb-tog:hover{background:var(--emp);color:var(--em);}
+.tb-bc{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--tl);flex:1;min-width:0;overflow:hidden;}
+.tb-bc .cur{color:var(--td);font-weight:600;white-space:nowrap;}
+.tb-acts{display:flex;align-items:center;gap:.4rem;flex-shrink:0;}
+.tb-btn{width:32px;height:32px;background:none;border:1.5px solid var(--bd);border-radius:var(--rsm);display:flex;align-items:center;justify-content:center;color:var(--tm);font-size:.8rem;cursor:pointer;position:relative;flex-shrink:0;}
+.tb-btn:hover{background:var(--emp);border-color:var(--em);color:var(--em);}
+#pc{flex:1;overflow-y:auto;padding:1.5rem;background:var(--bg);}
+.view{display:none;} .view.act{display:block;}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.85rem;}
+.pt{font-size:1.3rem;font-weight:700;color:var(--td);display:flex;align-items:center;gap:.5rem;}
+.pt i{color:var(--gd);font-size:1rem;}
+.ps{font-size:.76rem;color:var(--tl);margin-top:.1rem;}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.ds{background:var(--card);border-radius:var(--rad);padding:1.3rem;box-shadow:var(--sh);display:flex;align-items:flex-start;gap:.85rem;border:1px solid var(--bd);position:relative;overflow:hidden;}
+.ds::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--sc-col,var(--em));}
+.ds-ic{width:44px;height:44px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;background:var(--sc-bg,var(--emp));color:var(--sc-col,var(--em));}
+.ds-v{font-size:1.75rem;font-weight:700;color:var(--td);line-height:1;margin-bottom:.2rem;}
+.ds-l{font-size:.74rem;color:var(--tl);}
+.cg{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+@media(max-width:900px){.cg{grid-template-columns:1fr;}}
+.cb{background:var(--card);border-radius:var(--rad);padding:1.3rem;box-shadow:var(--sh);border:1px solid var(--bd);}
+.cbh{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.cbt{font-size:.88rem;font-weight:700;color:var(--td);display:flex;align-items:center;gap:.4rem;}
+.cbt i{color:var(--gd);}
+.dtw{background:var(--card);border-radius:var(--rad);box-shadow:var(--sh);border:1px solid var(--bd);overflow-x:auto;}
+.ttb{display:flex;align-items:center;gap:.8rem;padding:.95rem 1.3rem;border-bottom:1px solid var(--bd);flex-wrap:wrap;}
+.ttt{font-size:.88rem;font-weight:700;color:var(--td);margin-right:auto;display:flex;align-items:center;gap:.4rem;}
+.ttt i{color:var(--gd);}
+.tsrc{display:flex;align-items:center;gap:.35rem;background:var(--bg);border:1.5px solid var(--bd);border-radius:7px;padding:.26rem .7rem;}
+.tsrc input{border:none;background:none;outline:none;font-size:.76rem;color:var(--td);width:150px;}
+.badd{background:linear-gradient(135deg,var(--em),var(--em2));color:var(--gdl);border:none;border-radius:7px;padding:.36rem .85rem;font-size:.76rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:.35rem;}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:var(--bg);border-bottom:2px solid var(--bd);}
+th{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tl);padding:.65rem 1.05rem;font-weight:600;white-space:nowrap;text-align:left;}
+td{padding:.75rem 1.05rem;font-size:.78rem;color:var(--td);border-bottom:1px solid var(--bd);vertical-align:middle;}
+tbody tr:hover{background:#fafffe;}
+.tid{font-size:.68rem;color:var(--tl);}
+.tbold{font-weight:600;}
+.ttr{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bs{display:inline-flex;align-items:center;gap:.26rem;padding:.16rem .58rem;border-radius:50px;font-size:.64rem;font-weight:700;}
+.bp{background:#dcfce7;color:#16a34a;} .bn{background:#fce7f3;color:#be185d;}
+.bpe{background:#fef9c3;color:#ca8a04;} .bd{background:#f1f5f9;color:#64748b;}
+.ba2{background:#e0f2fe;color:#0369a1;}
+.acts{display:flex;gap:.3rem;}
+.ba3{width:27px;height:27px;border:1.5px solid var(--bd);background:none;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--tm);cursor:pointer;}
+.ba3:hover{background:var(--emp);border-color:var(--em);color:var(--em);}
+.ba3.del:hover{background:#fef2f2;border-color:#fca5a5;color:#dc2626;}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(3px);padding:1rem;}
+.mo.open{display:flex;}
+.mc{background:var(--card);border-radius:var(--rad);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);}
+.mh{background:linear-gradient(135deg,var(--em),var(--em2));padding:1.1rem 1.3rem;display:flex;align-items:center;justify-content:space-between;}
+.mt2{font-size:.92rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:.42rem;}
+.mt2 i{color:var(--gd);}
+.mcl{background:rgba(255,255,255,.15);border:none;width:27px;height:27px;border-radius:6px;color:#fff;cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;}
+.mb2{padding:1.5rem;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.85rem;}
+.frs{margin-bottom:.85rem;}
+.lbl{font-size:.76rem;color:var(--tm);font-weight:600;margin-bottom:.28rem;display:block;}
+.inp{width:100%;padding:.56rem .82rem;border:1.5px solid var(--bd);border-radius:var(--rsm);font-size:.81rem;color:var(--td);background:var(--bg);outline:none;}
+.inp:focus{border-color:var(--gd);background:#fff;}
+textarea.inp{resize:vertical;min-height:85px;}
+.bsv{background:linear-gradient(135deg,var(--gd),var(--gdl));color:var(--em);border:none;border-radius:7px;padding:.58rem 1.5rem;font-size:.83rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:.36rem;}
+.bcn{background:none;border:1.5px solid var(--bd);border-radius:7px;padding:.58rem 1.05rem;font-size:.83rem;color:var(--tm);cursor:pointer;}
+#tw{position:fixed;bottom:1.3rem;right:1.3rem;z-index:9999;display:flex;flex-direction:column;gap:.4rem;max-width:90vw;}
+.tm3{background:var(--td);color:#fff;padding:.55rem 1.05rem;border-radius:9px;font-size:.78rem;display:flex;align-items:center;gap:.42rem;box-shadow:0 4px 18px rgba(0,0,0,.22);}
+.tm3.ok i{color:#4ade80;} .tm3.wn i{color:var(--gd);}
+.sg2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
+/* Upload zones */
+.upload-zone{border:2px dashed var(--bd);border-radius:10px;padding:1.4rem 1rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg);}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--gd);background:var(--emp);}
+.upload-zone i{font-size:1.6rem;color:var(--gd);margin-bottom:.5rem;display:block;}
+.upload-zone .uz-text{font-size:.8rem;color:var(--tm);font-weight:600;}
+.upload-zone .uz-sub{font-size:.68rem;color:var(--tl);margin-top:.2rem;}
+.upload-preview{display:flex;align-items:center;gap:.6rem;background:var(--emp);border:1px solid rgba(10,74,58,.18);border-radius:9px;padding:.6rem .85rem;margin-top:.6rem;font-size:.78rem;}
+.upload-preview i{color:var(--em);font-size:1.1rem;}
+.upload-preview .uf-name{flex:1;font-weight:600;color:var(--td);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.upload-preview button{background:none;border:none;color:#dc2626;cursor:pointer;font-size:.85rem;}
+.url-alt{display:flex;align-items:center;gap:.5rem;margin-top:.6rem;font-size:.72rem;color:var(--tl);}
+.url-alt hr{flex:1;border-color:var(--bd);}
+.perm-notice{background:#fef9c3;border:1px solid #fde68a;border-radius:9px;padding:.7rem 1rem;font-size:.76rem;color:#92400e;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+@media(max-width:767.98px){
+  #sb{transform:translateX(-100%);box-shadow:4px 0 24px rgba(0,0,0,.35);z-index:300;}
+  #sb.mob-open{transform:translateX(0);width:var(--sw)!important;}
+  #sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:299;}
+  #sb-overlay.vis{display:block;}
+  #main{margin-left:0!important;width:100%!important;}
+  .tsrc{display:none;}
+  #pc{padding:1rem;}
+  .sg{grid-template-columns:1fr 1fr;}
+  .fr{grid-template-columns:1fr;}
+  .sg2{grid-template-columns:1fr;}
+  .dl-grid{grid-template-columns:1fr;}
+}
+@media(min-width:768px) and (max-width:1023.98px){#sb{width:var(--sc);}#sb .sl-lb,#sb .sl-bdg,#sb .slbl,#sb .logo-su,#sb .logo-ti{display:none;}#sb.mob-open{width:var(--sw)!important;}#sb.mob-open .sl-lb,#sb.mob-open .sl-bdg,#sb.mob-open .slbl,#sb.mob-open .logo-su,#sb.mob-open .logo-ti{display:block;}#main{margin-left:var(--sc);width:calc(100% - var(--sc));}#main.exp{margin-left:0;width:100%;}.sg{grid-template-columns:repeat(3,1fr);}}
+/* Auth overlay */
+#auth-overlay{position:fixed;inset:0;background:rgba(7,30,24,.98);z-index:9999;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+.auth-box{background:rgba(255,255,255,.05);border:1px solid rgba(201,162,39,.25);border-radius:16px;padding:2.2rem;text-align:center;max-width:340px;width:90%;}
+.auth-box .em2{width:54px;height:54px;background:linear-gradient(135deg,#c9a227,#e4b84a);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:'Amiri',serif;font-size:1.45rem;color:#0a4a3a;font-weight:700;}
+.auth-box h3{color:#fff;font-size:.95rem;margin-bottom:.4rem;}
+.auth-box p{color:rgba(255,255,255,.5);font-size:.78rem;margin-bottom:1.3rem;}
+.auth-box a{background:linear-gradient(135deg,#c9a227,#e4b84a);color:#0a4a3a;padding:.65rem 1.8rem;border-radius:50px;font-weight:700;text-decoration:none;font-size:.85rem;display:inline-block;}
+#session-info{display:flex;align-items:center;gap:.45rem;font-size:.72rem;color:rgba(0,0,0,.7);background:var(--emp);border:1px solid rgba(10,74,58,.15);border-radius:8px;padding:.26rem .65rem;flex-shrink:0;}
+#session-info strong{color:var(--em);}
+</style>
+</head>
+<body>
+
+<div id="auth-overlay">
+  <div class="auth-box">
+    <div class="em2">م</div>
+    <h3>অ্যাক্সেস নিষিদ্ধ</h3>
+    <p>এই পেজ দেখতে হলে অ্যাডমিন লগইন করতে হবে</p>
+    <a href="login.html"><i class="fas fa-sign-in-alt" style="margin-right:.4rem;"></i>লগইন করুন</a>
+  </div>
+</div>
+
+<aside id="sb">
+ <div class="sl-logo"><div class="logo-em">م</div><div><span class="logo-ti">আব্দুল লতিফ শেখ</span><span class="logo-su">Admin Panel</span></div></div>
+ <nav class="snav">
+  <div class="slbl">প্রধান</div>
+  <button class="sl-btn act" onclick="gV('dashboard',this)"><span class="sl-ic"><i class="fas fa-th-large"></i></span><span class="sl-lb">ড্যাশবোর্ড</span></button>
+  <div class="slbl">কনটেন্ট প্রকাশনা</div>
+  <button class="sl-btn" onclick="gV('fatwas',this)"><span class="sl-ic"><i class="fas fa-scroll"></i></span><span class="sl-lb">ফতোয়া</span><span class="sl-bdg" id="bdg-fatwas">0</span></button>
+  <button class="sl-btn" onclick="gV('questions',this)"><span class="sl-ic"><i class="fas fa-question-circle"></i></span><span class="sl-lb">প্রশ্নসমূহ</span><span class="sl-bdg" id="bdg-q">0</span></button>
+  <button class="sl-btn" onclick="gV('messages',this)"><span class="sl-ic"><i class="fas fa-envelope"></i></span><span class="sl-lb">যোগাযোগ বার্তা</span></button>
+  <button class="sl-btn" onclick="gV('articles',this)"><span class="sl-ic"><i class="fas fa-pen-nib"></i></span><span class="sl-lb">প্রবন্ধ (PDF)</span></button>
+  <button class="sl-btn" onclick="gV('books',this)"><span class="sl-ic"><i class="fas fa-book"></i></span><span class="sl-lb">বই (PDF/লিংক)</span></button>
+  <button class="sl-btn" onclick="gV('videos',this)"><span class="sl-ic"><i class="fas fa-video"></i></span><span class="sl-lb">ভিডিও (লিংক)</span></button>
+  <button class="sl-btn" id="nav-scholar" onclick="gV('scholar',this)"><span class="sl-ic"><i class="fas fa-user-tie"></i></span><span class="sl-lb">জীবনী সম্পাদনা</span></button>
+  <div class="slbl">অ্যাডমিন</div>
+  <button class="sl-btn" id="nav-users" onclick="gV('users',this)"><span class="sl-ic"><i class="fas fa-users"></i></span><span class="sl-lb">ব্যবহারকারী</span></button>
+  <button class="sl-btn" onclick="gV('settings',this)"><span class="sl-ic"><i class="fas fa-cog"></i></span><span class="sl-lb">সেটিংস</span></button>
+  <a class="sl-btn" href="index.html" target="_blank"><span class="sl-ic"><i class="fas fa-external-link-alt"></i></span><span class="sl-lb">ওয়েবসাইট দেখুন</span></a>
+ </nav>
+ <div class="sfoot"><div class="uav"><i class="fas fa-user-shield"></i></div><div><div class="unm" id="sf-name">—</div><div class="url2" id="sf-role">—</div></div></div>
+</aside>
+
+<div id="main">
+ <div id="tb">
+  <button class="tb-tog" onclick="togSB()"><i class="fas fa-bars"></i></button>
+  <div class="tb-bc" id="bc-top"><span class="cur">ড্যাশবোর্ড</span></div>
+  <div class="tsrc"><i class="fas fa-search" style="color:var(--tl);font-size:.74rem;"></i><input type="text" placeholder="খুঁজুন..."></div>
+  <div class="tb-acts">
+    <button class="tb-btn" onclick="refreshAll()" title="রিফ্রেশ"><i class="fas fa-sync-alt"></i></button>
+    <div id="session-info-wrap"></div>
+  </div>
+ </div>
+ <div id="pc">
+
+  <div class="view act" id="v-dashboard">
+   <div class="ph"><div><div class="pt"><i class="fas fa-th-large"></i>ড্যাশবোর্ড</div><div class="ps">সাইটের সার্বিক পরিস্থিতি — সব আপডেট সরাসরি ওয়েবসাইটে প্রকাশিত হয়</div></div>
+    <button class="badd" onclick="openReport()"><i class="fas fa-file-alt"></i>রিপোর্ট তৈরি করুন</button>
+   </div>
+   <div class="sg" id="stat-cards"></div>
+   <div class="cg">
+    <div class="cb"><div class="cbh"><div class="cbt"><i class="fas fa-chart-pie"></i>ফতোয়া বিভাগ বিশ্লেষণ</div></div><canvas id="cChart" height="140"></canvas></div>
+    <div class="cb"><div class="cbh"><div class="cbt"><i class="fas fa-inbox"></i>অপেক্ষমান প্রশ্ন</div><span style="font-size:.7rem;color:var(--em);cursor:pointer;" onclick="gV('questions',null)">সব দেখুন →</span></div><div id="pending-q"></div></div>
+   </div>
+  </div>
+
+  <div class="view" id="v-fatwas">
+   <div class="ph"><div><div class="pt"><i class="fas fa-scroll"></i>ফতোয়া ব্যবস্থাপনা</div><div class="ps">নতুন ফতোয়া প্রকাশ করলে সাথে সাথে ফতোয়া আর্কাইভ পেজে দেখা যাবে</div></div></div>
+   <div class="dtw">
+    <div class="ttb"><div class="ttt"><i class="fas fa-scroll"></i>ফতোয়া তালিকা (<span id="f-cnt">0</span>)</div>
+     <div class="tsrc"><i class="fas fa-search" style="color:var(--tl);"></i><input type="text" id="f-src" placeholder="খুঁজুন..." oninput="renderFatwas(SiteDB.get(),this.value)"></div>
+     <button class="badd" onclick="openModal('fatwa')"><i class="fas fa-plus"></i>নতুন ফতোয়া</button>
+    </div>
+    <table><thead><tr><th>#</th><th>প্রশ্ন</th><th>বিভাগ</th><th>তারিখ</th><th>ভিউ</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody id="f-tbody"></tbody></table>
+   </div>
+  </div>
+
+  <div class="view" id="v-questions">
+   <div class="ph"><div><div class="pt"><i class="fas fa-question-circle"></i>প্রশ্নসমূহ</div><div class="ps">দর্শকদের পাঠানো প্রশ্ন — উত্তর দিলে সরাসরি ফতোয়া হিসেবে প্রকাশ করা যায়</div></div></div>
+   <div class="dtw">
+    <div class="ttb"><div class="ttt"><i class="fas fa-inbox"></i>ইনবক্স (<span id="q-cnt">0</span>)</div><div class="tsrc"><i class="fas fa-search" style="color:var(--tl);"></i><input type="text" placeholder="খুঁজুন..." oninput="renderQuestions(SiteDB.get(),this.value)"></div></div>
+    <table><thead><tr><th>#</th><th>প্রশ্নকারী</th><th>বিষয়</th><th>বিভাগ</th><th>তারিখ</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody id="q-tbody"></tbody></table>
+   </div>
+  </div>
+
+  <div class="view" id="v-messages">
+   <div class="ph"><div><div class="pt"><i class="fas fa-envelope"></i>যোগাযোগ বার্তা</div><div class="ps">ওয়েবসাইটের যোগাযোগ ফর্ম থেকে আসা বার্তা</div></div></div>
+   <div class="dtw">
+    <div class="ttb"><div class="ttt"><i class="fas fa-inbox"></i>বার্তা (<span id="m-cnt">0</span>)</div></div>
+    <table><thead><tr><th>#</th><th>প্রেরক</th><th>বার্তা</th><th>তারিখ</th><th>অ্যাকশন</th></tr></thead><tbody id="m-tbody"></tbody></table>
+   </div>
+  </div>
+
+  <div class="view" id="v-articles">
+   <div class="ph"><div><div class="pt"><i class="fas fa-pen-nib"></i>প্রবন্ধ ব্যবস্থাপনা</div><div class="ps">PDF আপলোড করুন অথবা PDF লিংক দিন — তাৎক্ষণিক হোমপেজে প্রকাশিত হবে</div></div></div>
+   <div class="dtw">
+    <div class="ttb"><div class="ttt"><i class="fas fa-file-alt"></i>প্রবন্ধ তালিকা (<span id="a-cnt">0</span>)</div><div class="tsrc"><i class="fas fa-search" style="color:var(--tl);"></i><input type="text" placeholder="খুঁজুন..." oninput="renderArticles(SiteDB.get(),this.value)"></div><button class="badd" onclick="openModal('article')"><i class="fas fa-plus"></i>নতুন প্রবন্ধ</button></div>
+    <table><thead><tr><th>#</th><th>শিরোনাম</th><th>বিভাগ</th><th>PDF</th><th>ভিউ</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody id="a-tbody"></tbody></table>
+   </div>
+  </div>
+
+  <div class="view" id="v-books">
+   <div class="ph"><div><div class="pt"><i class="fas fa-book"></i>বই ব্যবস্থাপনা</div><div class="ps">PDF আপলোড/লিংক ও অনলাইন রিডার লিংক যোগ করুন — books.html পেজে সরাসরি কাজ করবে</div></div></div>
+   <div class="dtw">
+    <div class="ttb"><div class="ttt"><i class="fas fa-book-open"></i>বইয়ের তালিকা</div><div class="tsrc"><i class="fas fa-search" style="color:var(--tl);"></i><input type="text" placeholder="খুঁজুন..."></div><button class="badd" onclick="openModal('book')"><i class="fas fa-plus"></i>নতুন বই</button></div>
+    <table><thead><tr><th>#</th><th>বইয়ের নাম</th><th>PDF</th><th>অনলাইন রিড</th><th>সাল</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody id="b-tbody"></tbody></table>
+   </div>
+  </div>
+
+  <div class="view" id="v-videos">
+   <div class="ph"><div><div class="pt"><i class="fas fa-video"></i>ভিডিও ও অডিও</div><div class="ps">YouTube লিংক যোগ করুন — হোমপেজে সরাসরি প্লে হবে</div></div></div>
+   <div class="dtw">
+    <div class="ttb"><div class="ttt"><i class="fas fa-play-circle"></i>মিডিয়া তালিকা</div><button class="badd" onclick="openModal('video')"><i class="fas fa-plus"></i>নতুন ভিডিও</button></div>
+    <table><thead><tr><th>#</th><th>শিরোনাম</th><th>লিংক</th><th>সময়কাল</th><th>ভিউ</th><th>অ্যাকশন</th></tr></thead><tbody id="vid-tbody"></tbody></table>
+   </div>
+  </div>
+
+  <div class="view" id="v-scholar">
+   <div class="ph"><div><div class="pt"><i class="fas fa-user-tie"></i>জীবনী সম্পাদনা</div><div class="ps">মুফতি সাহেবের তথ্য আপডেট করুন — সরাসরি হোমপেজে দেখা যাবে</div></div></div>
+   <div class="sg2">
+    <div class="cb">
+     <div class="cbh"><div class="cbt"><i class="fas fa-user"></i>ব্যক্তিগত তথ্য</div></div>
+     <div class="frs"><label class="lbl">নাম (বাংলা)</label><input class="inp" id="sc-name-bn"></div>
+     <div class="frs"><label class="lbl">নাম (আরবি)</label><input class="inp" id="sc-name-ar" dir="rtl" style="font-family:'Amiri',serif;"></div>
+     <div class="fr"><div><label class="lbl">পিতার নাম</label><input class="inp" id="sc-father"></div><div><label class="lbl">মাতার নাম</label><input class="inp" id="sc-mother"></div></div>
+     <div class="fr"><div><label class="lbl">জন্ম তারিখ</label><input class="inp" id="sc-dob"></div><div><label class="lbl">মোবাইল</label><input class="inp" id="sc-mobile"></div></div>
+     <div class="frs"><label class="lbl">বর্তমান ঠিকানা</label><textarea class="inp" id="sc-addr" rows="2"></textarea></div>
+     <div class="frs"><label class="lbl">সংক্ষিপ্ত পরিচিতি</label><textarea class="inp" id="sc-bio" rows="3"></textarea></div>
+     <button class="bsv" onclick="saveScholar()"><i class="fas fa-save"></i>পরিবর্তন সংরক্ষণ করুন</button>
+    </div>
+    <div class="cb">
+     <div class="cbh"><div class="cbt"><i class="fas fa-chart-bar"></i>পরিসংখ্যান </div></div>
+     <div class="frs"><label class="lbl">অভিজ্ঞতা (বছর)</label><input class="inp" id="st-exp" type="number"></div>
+     <button class="bsv" onclick="saveStats()"><i class="fas fa-save"></i>সংরক্ষণ</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="view" id="v-users">
+   <div class="ph"><div><div class="pt"><i class="fas fa-users"></i>ব্যবহারকারী</div><div class="ps">রোল ও অ্যাক্সেস নিয়ন্ত্রণ (শুধু সুপার অ্যাডমিন)</div></div></div>
+   <div class="dtw">
+    <div class="ttb"><div class="ttt"><i class="fas fa-user-friends"></i>ব্যবহারকারী তালিকা</div><button class="badd" onclick="openModal('user')"><i class="fas fa-info-circle"></i>নতুন ব্যবহারকারী যোগ করার নিয়ম</button></div>
+    <table><thead><tr><th>#</th><th>নাম</th><th>ইমেইল</th><th>রোল</th><th>যোগদান</th><th>অবস্থা</th><th>নোট</th></tr></thead><tbody id="u-tbody"></tbody></table>
+   </div>
+  </div>
+
+  <div class="view" id="v-settings">
+   <div class="ph"><div><div class="pt"><i class="fas fa-cog"></i>সেটিংস</div><div class="ps">ওয়েবসাইট কনফিগারেশন</div></div></div>
+   <div class="sg2">
+    <div class="cb" id="site-card"><div class="cbh"><div class="cbt"><i class="fas fa-globe"></i>সাইট সেটিংস</div></div>
+     <div class="frs"><label class="lbl">সাইটের নাম</label><input class="inp" id="site-name"></div>
+     <div class="frs"><label class="lbl">ইমেইল</label><input class="inp" id="site-email" type="email"></div>
+     <div class="frs"><label class="lbl">ফোন</label><input class="inp" id="site-phone"></div>
+     <button class="bsv" onclick="saveSiteSettings()"><i class="fas fa-save"></i>সংরক্ষণ করুন</button>
+    </div>
+    <div class="cb"><div class="cbh"><div class="cbt"><i class="fas fa-shield-alt"></i>নিরাপত্তা</div></div>
+     <div class="frs"><label class="lbl">নতুন পাসওয়ার্ড</label><input class="inp" type="password" id="new-pass" placeholder="••••••••"></div>
+     <div class="frs"><label class="lbl">নিশ্চিত করুন</label><input class="inp" type="password" id="confirm-pass" placeholder="••••••••"></div>
+     <button class="bsv" onclick="changePassword()"><i class="fas fa-lock"></i>পরিবর্তন করুন</button>
+     <hr style="margin:1.1rem 0;border-color:var(--bd);">
+     <button class="bcn" style="width:100%;color:#dc2626;border-color:#fca5a5;" onclick="doLogout()"><i class="fas fa-sign-out-alt" style="margin-right:.4rem;"></i>লগআউট করুন</button>
+    </div>
+   </div>
+  </div>
+
+ </div>
+</div>
+
+<div class="mo" id="modal" onclick="if(event.target===this)closeModal()">
+ <div class="mc"><div class="mh"><div class="mt2" id="m-title"><i class="fas fa-plus"></i><span>নতুন</span></div><button class="mcl" onclick="closeModal()"><i class="fas fa-times"></i></button></div><div class="mb2" id="m-body"></div></div>
+</div>
+<div id="tw"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+/* ================= STATE / HELPERS ================= */
+let currentSession=null;
+const PUBLISHERS=['super_admin','admin','mufti'];
+const isPub=()=>!!currentSession&&PUBLISHERS.includes(currentSession.role);
+const isSuper=()=>!!currentSession&&currentSession.role==='super_admin';
+const isEditor=()=>!!currentSession&&currentSession.role==='editor';
+const v=id=>document.getElementById(id).value;
+const forceStatus=st=>isEditor()?'draft':st;
+
+const SB={
+  published:'<span class="bs bp"><i class="fas fa-check-circle"></i>প্রকাশিত</span>',
+  pending:'<span class="bs bpe"><i class="fas fa-clock"></i>পর্যালোচনা</span>',
+  draft:'<span class="bs bd"><i class="fas fa-file"></i>খসড়া</span>',
+  answered:'<span class="bs ba2"><i class="fas fa-check"></i>উত্তর দেওয়া</span>',
+  new:'<span class="bs bn"><i class="fas fa-exclamation-circle"></i>নতুন</span>',
+  active:'<span class="bs bp"><i class="fas fa-circle"></i>সক্রিয়</span>',
+  inactive:'<span class="bs bd"><i class="fas fa-circle"></i>নিষ্ক্রিয়</span>',
+};
+
+function toast(msg,type='ok'){
+  const w=document.getElementById('tw'),t=document.createElement('div');
+  t.className='tm3 '+type;
+  const i=document.createElement('i'); i.className='fas fa-'+(type==='ok'?'check-circle':'exclamation-circle');
+  const s=document.createElement('span'); s.textContent=msg;
+  t.append(i,s); w.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300);},3500);
+}
+function friendlyError(e){
+  const m=(e&&e.message)||String(e);
+  if(/row-level security|permission|policy|not allowed/i.test(m)) return 'এই কাজের অনুমতি আপনার রোলে নেই';
+  if(/JWT|expired|not authenticated/i.test(m)) return 'সেশন শেষ হয়েছে — আবার লগইন করুন';
+  if(/violates check constraint/i.test(m)) return 'তথ্য সঠিক নয় (লিংক http/https হতে হবে, লেখা খুব ছোট/বড় হতে পারে)';
+  if(/Failed to fetch|network/i.test(m)) return 'ইন্টারনেট সংযোগ নেই';
+  return 'ব্যর্থ হয়েছে: '+m;
+}
+async function run(fn){ try{ await fn(); return true; }catch(e){ console.error(e); toast(friendlyError(e),'wn'); return false; } }
+function urlField(id){
+  const x=v(id).trim();
+  if(x && !safeUrl(x)){ toast('লিংক অবশ্যই http:// বা https:// দিয়ে শুরু হতে হবে','wn'); return null; }
+  return x;
+}
+
+/* ================= BOOT / AUTH ================= */
+async function boot(){
+  const ov=document.getElementById('auth-overlay');
+  if(!SiteDB.configured){ ov.querySelector('p').textContent='সাইট এখনো সেটআপ হয়নি (config.js এ Supabase URL/key বসানো হয়নি)'; ov.style.display='flex'; return; }
+  try{ currentSession=await SiteDB.getSession(); }catch(e){ console.error(e); }
+  if(!currentSession){ ov.style.display='flex'; return; }
+  document.getElementById('sf-name').textContent=currentSession.name;
+  document.getElementById('sf-role').textContent=currentSession.roleLabel;
+  document.getElementById('session-info-wrap').innerHTML='<div id="session-info"><i class="fas fa-user-circle"></i><strong>'+esc(currentSession.name)+'</strong><button onclick="doLogout()" style="background:#fef2f2;border:1px solid #fca5a5;border-radius:5px;padding:.1rem .4rem;font-size:.62rem;color:#dc2626;cursor:pointer;margin-left:.25rem;" title="লগআউট"><i class="fas fa-sign-out-alt"></i></button></div>';
+  if(!isSuper()) document.getElementById('nav-users').style.display='none';
+  if(!isPub()){ document.getElementById('nav-scholar').style.display='none'; const sc=document.getElementById('site-card'); if(sc) sc.style.display='none'; }
+  await SiteDB.init({admin:true});
+  renderAll();
+}
+async function doLogout(){
+  if(!confirm('লগআউট করবেন?')) return;
+  await SiteDB.logout(); window.location.href='login.html';
+}
+async function reload(){ await SiteDB.init({admin:true}); renderAll(); }
+
+/* ================= RENDER ================= */
+function renderAll(){
+  if(!currentSession) return;
+  const db=SiteDB.get();
+  renderDash(db);renderFatwas(db);renderQuestions(db);renderMessages(db);renderArticles(db);
+  renderBooks(db);renderVideos(db);renderUsers(db);loadScholarForm(db);loadSettings(db);
+  document.getElementById('bdg-fatwas').textContent=db.fatwas.length;
+  document.getElementById('bdg-q').textContent=db.questions.filter(q=>q.status==='new').length;
+}
+const emptyRow=n=>'<tr><td colspan="'+n+'" style="text-align:center;padding:2rem;color:var(--tl);">কোনো ডেটা নেই</td></tr>';
+const delBtn=(col,id)=>'<button class="ba3 del" title="মুছুন" onclick="delRecord(\''+col+'\','+Number(id)+')"><i class="fas fa-trash"></i></button>';
+const editBtn=(fn,id)=>'<button class="ba3" title="সম্পাদনা" onclick="'+fn+'('+Number(id)+')"><i class="fas fa-pen"></i></button>';
+
+function renderDash(db){
+  const cards=[
+    {ic:'fas fa-scroll',v:db.fatwas.filter(f=>f.status==='published').length,l:'প্রকাশিত ফতোয়া',col:'#c9a227',bg:'#fdf6e3'},
+    {ic:'fas fa-inbox',v:db.questions.filter(q=>q.status==='new').length,l:'নতুন প্রশ্ন',col:'#be185d',bg:'#fce7f3'},
+    {ic:'fas fa-envelope',v:db.messages.length,l:'বার্তা',col:'#0369a1',bg:'#e0f2fe'},
+    {ic:'fas fa-pen-nib',v:db.articles.length,l:'প্রবন্ধ',col:'#7c3aed',bg:'#f3e8ff'},
+    {ic:'fas fa-book',v:db.books.length,l:'বই',col:'#059669',bg:'#d1fae5'},
+    {ic:'fas fa-video',v:db.videos.length,l:'ভিডিও',col:'#0a4a3a',bg:'#e8f5f0'},
+  ];
+  if(isSuper()) cards.push({ic:'fas fa-users',v:db.users.length,l:'ব্যবহারকারী',col:'#c9a227',bg:'#fdf6e3'});
+  document.getElementById('stat-cards').innerHTML=cards.map(c=>'<div class="ds" style="--sc-col:'+c.col+';--sc-bg:'+c.bg+';"><div class="ds-ic"><i class="'+c.ic+'"></i></div><div><div class="ds-v">'+Number(c.v).toLocaleString('bn-BD')+'</div><div class="ds-l">'+c.l+'</div></div></div>').join('');
+  const cc={}; db.fatwas.filter(f=>f.status==='published').forEach(f=>cc[f.category]=(cc[f.category]||0)+1);
+  if(window.Chart){
+    if(window._cChart) window._cChart.destroy();
+    window._cChart=new Chart(document.getElementById('cChart'),{type:'doughnut',data:{labels:Object.keys(cc),datasets:[{data:Object.values(cc),backgroundColor:['#0a4a3a','#c9a227','#1a7a5e','#e4b84a','#2d5a8e','#7c3aed','#be185d','#0369a1'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,cutout:'62%',plugins:{legend:{position:'bottom',labels:{font:{size:9}}}}}});
+  }
+  document.getElementById('pending-q').innerHTML=db.questions.filter(q=>q.status==='new').slice(0,5).map(q=>'<div style="display:flex;gap:.6rem;padding:.55rem 0;border-bottom:1px solid var(--bd);align-items:flex-start;"><div style="width:6px;height:6px;background:#be185d;border-radius:50%;margin-top:.4rem;flex-shrink:0;"></div><div style="flex:1;"><div style="font-size:.78rem;font-weight:600;color:var(--td);">'+esc(q.subject)+'</div><div style="font-size:.68rem;color:var(--tl);">'+esc(q.name)+' · '+esc(q.category)+' · '+esc(q.date)+'</div></div></div>').join('') || '<p style="font-size:.8rem;color:var(--tl);padding:.5rem 0;">কোনো নতুন প্রশ্ন নেই</p>';
+}
+
+function renderFatwas(db,filter=''){
+  let d=db.fatwas; if(filter) d=d.filter(f=>f.question.toLowerCase().includes(filter.toLowerCase()));
+  document.getElementById('f-cnt').textContent=d.length;
+  document.getElementById('f-tbody').innerHTML=d.map(f=>'<tr><td class="tid">#'+Number(f.id)+'</td><td><div class="tbold ttr">'+esc(f.question)+'</div></td><td><span class="bs bd">'+esc(f.category)+'</span></td><td style="font-size:.72rem;white-space:nowrap;">'+esc(f.date)+'</td><td style="font-size:.72rem;">'+Number(f.views||0).toLocaleString()+'</td><td>'+(SB[f.status]||'')+'</td><td><div class="acts">'+editBtn('openEditFatwa',f.id)+delBtn('fatwas',f.id)+'</div></td></tr>').join('')||emptyRow(7);
+}
+function renderQuestions(db,filter=''){
+  let d=db.questions; if(filter) d=d.filter(q=>(q.subject+q.name).toLowerCase().includes(filter.toLowerCase()));
+  document.getElementById('q-cnt').textContent=d.length;
+  document.getElementById('q-tbody').innerHTML=d.map(q=>'<tr><td class="tid">#'+Number(q.id)+'</td><td><div class="tbold">'+esc(q.name)+'</div></td><td><div class="ttr">'+esc(q.subject)+'</div></td><td><span class="bs bd">'+esc(q.category||'সাধারণ')+'</span></td><td style="font-size:.72rem;">'+esc(q.date)+'</td><td>'+(SB[q.status]||'')+'</td><td><div class="acts"><button class="ba3" title="দেখুন / উত্তর দিন" onclick="openAnswerQ('+Number(q.id)+')"><i class="fas fa-reply"></i></button>'+delBtn('questions',q.id)+'</div></td></tr>').join('')||emptyRow(7);
+}
+function renderMessages(db){
+  document.getElementById('m-cnt').textContent=db.messages.length;
+  document.getElementById('m-tbody').innerHTML=db.messages.map(m=>'<tr><td class="tid">#'+Number(m.id)+'</td><td><div class="tbold">'+esc(m.name)+'</div><div style="font-size:.7rem;color:var(--tl);">'+esc(m.email)+'</div></td><td><div class="ttr">'+esc(m.message)+'</div></td><td style="font-size:.72rem;">'+esc(m.date)+'</td><td><div class="acts"><button class="ba3" onclick="viewMessage('+Number(m.id)+')"><i class="fas fa-eye"></i></button>'+delBtn('messages',m.id)+'</div></td></tr>').join('')||emptyRow(5);
+}
+function renderArticles(db,filter=''){
+  let d=db.articles; if(filter) d=d.filter(a=>a.title.toLowerCase().includes(filter.toLowerCase()));
+  document.getElementById('a-cnt').textContent=d.length;
+  document.getElementById('a-tbody').innerHTML=d.map(a=>'<tr><td class="tid">#'+Number(a.id)+'</td><td><div class="tbold ttr">'+esc(a.title)+'</div></td><td><span class="bs bd">'+esc(a.category)+'</span></td><td>'+(a.pdf_url?'<span class="bs bp"><i class="fas fa-check"></i> যুক্ত</span>':'<span class="bs bd">নেই</span>')+'</td><td style="font-size:.72rem;">'+Number(a.views||0).toLocaleString()+'</td><td>'+(SB[a.status]||'')+'</td><td><div class="acts">'+editBtn('openEditArticle',a.id)+delBtn('articles',a.id)+'</div></td></tr>').join('')||emptyRow(7);
+}
+function renderBooks(db){
+  document.getElementById('b-tbody').innerHTML=db.books.map(b=>'<tr><td class="tid">#'+Number(b.id)+'</td><td><div class="tbold">'+esc(b.title_bn)+'</div></td><td>'+(b.pdf_url?'<span class="bs bp"><i class="fas fa-check"></i></span>':'<span class="bs bd">নেই</span>')+'</td><td>'+(b.read_url?'<span class="bs bp"><i class="fas fa-check"></i></span>':'<span class="bs bd">নেই</span>')+'</td><td>'+esc(b.year)+'</td><td>'+(SB[b.status]||'')+'</td><td><div class="acts">'+editBtn('openEditBook',b.id)+delBtn('books',b.id)+'</div></td></tr>').join('')||emptyRow(7);
+}
+function renderVideos(db){
+  document.getElementById('vid-tbody').innerHTML=db.videos.map(x=>'<tr><td class="tid">#'+Number(x.id)+'</td><td><div class="tbold ttr">'+esc(x.title)+'</div></td><td>'+(x.yt_url?'<span class="bs bp"><i class="fas fa-check"></i> যুক্ত</span>':'<span class="bs bd">নেই</span>')+'</td><td style="font-size:.72rem;">'+esc(x.duration)+'</td><td style="font-size:.72rem;">'+Number(x.views||0).toLocaleString()+'</td><td><div class="acts">'+editBtn('openEditVideo',x.id)+delBtn('videos',x.id)+'</div></td></tr>').join('')||emptyRow(6);
+}
+function renderUsers(db){
+  const el=document.getElementById('u-tbody');
+  if(!isSuper()){ el.innerHTML=emptyRow(7); return; }
+  const roles=['none','editor','mufti','admin','super_admin'], sts=[['pending','অপেক্ষমান'],['active','সক্রিয়'],['inactive','নিষ্ক্রিয়']];
+  el.innerHTML=db.users.map((u,i)=>{
+    const self=u.id===currentSession.id, dis=self?' disabled':'';
+    return '<tr data-id="'+esc(u.id)+'"><td class="tid">'+(i+1)+'</td><td><div class="tbold">'+esc(u.name)+(self?' (আপনি)':'')+'</div></td><td style="font-size:.74rem;">'+esc(u.email)+'</td>'+
+      '<td><select class="inp u-role" style="padding:.2rem .4rem;font-size:.72rem;width:auto;"'+dis+' onchange="changeAccess(this)">'+roles.map(r=>'<option value="'+r+'"'+(u.role===r?' selected':'')+'>'+esc(SiteDB.ROLE_LABELS[r])+'</option>').join('')+'</select></td>'+
+      '<td style="font-size:.72rem;">'+esc(u.joined)+'</td>'+
+      '<td><select class="inp u-status" style="padding:.2rem .4rem;font-size:.72rem;width:auto;"'+dis+' onchange="changeAccess(this)">'+sts.map(s=>'<option value="'+s[0]+'"'+(u.status===s[0]?' selected':'')+'>'+s[1]+'</option>').join('')+'</select></td>'+
+      '<td style="font-size:.68rem;color:var(--tl);">'+(self?'—':'ডিলিট: Supabase ড্যাশবোর্ড')+'</td></tr>';
+  }).join('')||emptyRow(7);
+}
+async function changeAccess(el){
+  const tr=el.closest('tr'), id=tr.dataset.id;
+  let role=tr.querySelector('.u-role').value, status=tr.querySelector('.u-status').value;
+  if(el.classList.contains('u-role') && role!=='none' && status==='pending') status='active';
+  if(role==='none' && status==='active') status='inactive';
+  if(await run(()=>SiteDB.setUserAccess(id,role,status))){ await reload(); toast('ব্যবহারকারীর অ্যাক্সেস আপডেট হয়েছে'); } else await reload();
+}
+
+function loadScholarForm(db){
+  const s=db.scholar||{};
+  const set=(id,val)=>{ const e=document.getElementById(id); if(e) e.value=val||''; };
+  set('sc-name-bn',s.name_bn);set('sc-name-ar',s.name_ar);set('sc-father',s.father);set('sc-mother',s.mother);
+  set('sc-dob',s.dob);set('sc-mobile',s.mobile);set('sc-addr',s.present_addr);set('sc-bio',s.bio_short);
+  set('st-exp',(db.stats&&db.stats.experience)||0);
+}
+async function saveScholar(){
+  if(!isPub()){ toast('অনুমতি নেই','wn'); return; }
+  const db=SiteDB.get();
+  const sc=Object.assign({},db.scholar,{name_bn:v('sc-name-bn'),name_ar:v('sc-name-ar'),father:v('sc-father'),mother:v('sc-mother'),dob:v('sc-dob'),mobile:v('sc-mobile'),present_addr:v('sc-addr'),bio_short:v('sc-bio')});
+  if(await run(()=>SiteDB.setContent('scholar',sc))){ await reload(); toast('জীবনী সংরক্ষিত হয়েছে — ওয়েবসাইটে সবার জন্য আপডেট হয়েছে'); }
+}
+async function saveStats(){
+  if(!isPub()){ toast('অনুমতি নেই','wn'); return; }
+  const st=Object.assign({},SiteDB.get().stats,{experience:parseInt(v('st-exp'))||0});
+  if(await run(()=>SiteDB.setContent('stats',st))){ await reload(); toast('অভিজ্ঞতার বছর আপডেট হয়েছে'); }
+}
+function loadSettings(db){
+  const s=db.site||{}, set=(id,val)=>{ const e=document.getElementById(id); if(e) e.value=val||''; };
+  set('site-name',s.name);set('site-email',s.email);set('site-phone',s.phone);
+}
+async function saveSiteSettings(){
+  if(!isPub()){ toast('অনুমতি নেই','wn'); return; }
+  const si=Object.assign({},SiteDB.get().site,{name:v('site-name'),email:v('site-email'),phone:v('site-phone')});
+  if(await run(()=>SiteDB.setContent('site',si))){ await reload(); toast('সাইট সেটিংস সংরক্ষিত হয়েছে'); }
+}
+async function changePassword(){
+  const p1=v('new-pass'),p2=v('confirm-pass');
+  if(p1.length<8){ toast('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে','wn'); return; }
+  if(p1!==p2){ toast('পাসওয়ার্ড দুটি মিলছে না','wn'); return; }
+  if(await run(()=>SiteDB.changePassword(p1))){ toast('পাসওয়ার্ড পরিবর্তন হয়েছে'); document.getElementById('new-pass').value='';document.getElementById('confirm-pass').value=''; }
+}
+async function delRecord(col,id){
+  if(!confirm('এই রেকর্ডটি মুছে ফেলবেন? এটি ওয়েবসাইট থেকেও সরে যাবে।')) return;
+  if(await run(()=>SiteDB.remove(col,id))){ await reload(); toast('মুছে ফেলা হয়েছে','wn'); }
+}
+
+/* ================= FILE UPLOAD (Supabase Storage) ================= */
+function uploadBlock(p,urlId,nameId,cur,curName){
+  return '<div class="upload-zone" id="'+p+'-zone"><i class="fas fa-cloud-upload-alt"></i><div class="uz-text">ক্লিক করুন অথবা PDF টেনে আনুন</div><div class="uz-sub">সর্বোচ্চ ৫০MB, শুধু PDF</div></div>'+
+   '<input type="file" id="'+p+'-input" accept="application/pdf" style="display:none;">'+
+   '<div class="upload-preview" id="'+p+'-preview" style="display:none;"></div>'+
+   '<div class="url-alt"><hr>অথবা লিংক দিন<hr></div>'+
+   '<input class="inp" id="'+urlId+'" placeholder="https://..." value="'+esc(cur||'')+'">'+
+   '<input type="hidden" id="'+nameId+'" value="'+esc(curName||'')+'">';
+}
+function setupFileUpload(p,urlId,nameId,folder){
+  const zone=document.getElementById(p+'-zone'), input=document.getElementById(p+'-input'), prev=document.getElementById(p+'-preview');
+  if(!zone) return;
+  zone.addEventListener('click',()=>input.click());
+  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag');});
+  zone.addEventListener('dragleave',()=>zone.classList.remove('drag'));
+  zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('drag');if(e.dataTransfer.files.length)handle(e.dataTransfer.files[0]);});
+  input.addEventListener('change',e=>{if(e.target.files.length)handle(e.target.files[0]);});
+  async function handle(file){
+    if(file.type!=='application/pdf'){ toast('শুধু PDF ফাইল দিন','wn'); return; }
+    if(file.size>50*1024*1024){ toast('ফাইল ৫০MB এর বেশি হতে পারবে না','wn'); return; }
+    prev.style.display='flex'; prev.textContent='আপলোড হচ্ছে… অপেক্ষা করুন';
+    try{
+      const r=await SiteDB.uploadFile(file,folder);
+      document.getElementById(urlId).value=r.url; document.getElementById(nameId).value=r.name;
+      prev.textContent=''; const i=document.createElement('i'); i.className='fas fa-file-pdf';
+      const s=document.createElement('span'); s.className='uf-name'; s.textContent=r.name+' ('+Math.round(file.size/1024)+' KB) — আপলোড সম্পন্ন';
+      prev.append(i,s); toast('ফাইল আপলোড হয়েছে — এখন সংরক্ষণ করুন');
+    }catch(e){ console.error(e); prev.style.display='none'; toast(friendlyError(e),'wn'); }
+  }
+}
+
+/* ================= MODALS ================= */
+const catOpts=sel=>(SiteDB.get().categories||[]).map(c=>'<option value="'+esc(c.slug)+'"'+(sel===c.slug?' selected':'')+'>'+esc(c.name)+'</option>').join('');
+const statOpts=sel=>'<option value="published"'+(sel==='published'?' selected':'')+'>প্রকাশিত (সবার জন্য দৃশ্যমান)</option><option value="draft"'+(sel==='draft'?' selected':'')+'>খসড়া (গোপন)</option>';
+const btnRow=(save,label)=>'<div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:.5rem;"><button class="bcn" onclick="closeModal()">বাতিল</button><button class="bsv" onclick="'+save+'"><i class="fas fa-check"></i>'+label+'</button></div>';
+function showModalHTML(title,body,after){
+  document.getElementById('m-title').innerHTML=title;
+  document.getElementById('m-body').innerHTML=body;
+  if(isEditor()) document.querySelectorAll('#m-body select[id$="-st"] option[value="published"]').forEach(o=>o.remove());
+  document.getElementById('modal').classList.add('open');
+  if(after) after();
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+function openModal(type){
+  if(!currentSession) return;
+  if(type==='fatwa') showModalHTML('<i class="fas fa-scroll"></i><span>নতুন ফতোয়া</span>',
+    '<div class="frs"><label class="lbl">প্রশ্ন</label><textarea class="inp" id="m-q" rows="2" maxlength="1000"></textarea></div>'+
+    '<div class="frs"><label class="lbl">বিভাগ</label><select class="inp" id="m-cat">'+catOpts('')+'</select></div>'+
+    '<div class="frs"><label class="lbl">উত্তর</label><textarea class="inp" id="m-ans" rows="4"></textarea></div>'+
+    '<div class="frs"><label class="lbl">দলিল (কমা দিয়ে আলাদা করুন)</label><input class="inp" id="m-ev" placeholder="সূরা বাকারা: ২৭৫, সহিহ বুখারি: ২০৮৬"></div>'+
+    '<div class="frs"><label class="lbl">স্ট্যাটাস</label><select class="inp" id="m-st">'+statOpts('published')+'</select></div>'+btnRow('saveFatwa()','সংরক্ষণ'));
+  else if(type==='article') showModalHTML('<i class="fas fa-pen-nib"></i><span>নতুন প্রবন্ধ</span>',
+    '<div class="frs"><label class="lbl">শিরোনাম</label><input class="inp" id="m-title-ar" maxlength="300"></div>'+
+    '<div class="frs"><label class="lbl">বিভাগ</label><input class="inp" id="m-a-cat" placeholder="সমসাময়িক / ফিকহ / আকিদাহ"></div>'+
+    '<div class="frs"><label class="lbl">সারসংক্ষেপ</label><textarea class="inp" id="m-a-exc" rows="2"></textarea></div>'+
+    '<div class="frs"><label class="lbl">পূর্ণ লেখা</label><textarea class="inp" id="m-a-content" rows="4"></textarea></div>'+
+    '<div class="frs"><label class="lbl">PDF (ঐচ্ছিক)</label>'+uploadBlock('au','m-a-pdf','m-a-pdfname','','')+'</div>'+
+    '<div class="frs"><label class="lbl">স্ট্যাটাস</label><select class="inp" id="m-a-st">'+statOpts('published')+'</select></div>'+btnRow('saveArticle()','সংরক্ষণ'),
+    ()=>setupFileUpload('au','m-a-pdf','m-a-pdfname','articles'));
+  else if(type==='book') showModalHTML('<i class="fas fa-book"></i><span>নতুন বই</span>',
+    '<div class="frs"><label class="lbl">বইয়ের নাম (বাংলা)</label><input class="inp" id="m-b-bn" maxlength="300"></div>'+
+    '<div class="frs"><label class="lbl">আরবি নাম</label><input class="inp" id="m-b-ar" dir="rtl" style="font-family:\'Amiri\',serif;"></div>'+
+    '<div class="fr"><div><label class="lbl">সংস্করণ</label><input class="inp" id="m-b-ed" placeholder="১ম"></div><div><label class="lbl">পৃষ্ঠা</label><input class="inp" id="m-b-pg" type="number" min="0"></div></div>'+
+    '<div class="fr"><div><label class="lbl">প্রকাশ সাল</label><input class="inp" id="m-b-yr" placeholder="২০২৪"></div><div><label class="lbl">স্ট্যাটাস</label><select class="inp" id="m-b-st">'+statOpts('published')+'</select></div></div>'+
+    '<div class="frs"><label class="lbl">বিবরণ</label><textarea class="inp" id="m-b-desc" rows="2"></textarea></div>'+
+    '<div class="frs"><label class="lbl">বইয়ের PDF (ডাউনলোডের জন্য)</label>'+uploadBlock('bu','m-b-pdf','m-b-pdfname','','')+'</div>'+
+    '<div class="frs"><label class="lbl">অনলাইনে পড়ার লিংক (ঐচ্ছিক)</label><input class="inp" id="m-b-read" placeholder="https://..."></div>'+btnRow('saveBook()','সংরক্ষণ'),
+    ()=>setupFileUpload('bu','m-b-pdf','m-b-pdfname','books'));
+  else if(type==='video') showModalHTML('<i class="fas fa-video"></i><span>নতুন ভিডিও</span>',
+    '<div class="frs"><label class="lbl">শিরোনাম</label><input class="inp" id="m-v-ti" maxlength="300"></div>'+
+    '<div class="frs"><label class="lbl">YouTube লিংক</label><input class="inp" id="m-v-yt" placeholder="https://youtube.com/watch?v=..."></div>'+
+    '<div class="fr"><div><label class="lbl">বিভাগ</label><input class="inp" id="m-v-cat" placeholder="সিয়াম / হজ / ..."></div><div><label class="lbl">সময়কাল</label><input class="inp" id="m-v-dur" placeholder="45:22"></div></div>'+btnRow('saveVideo()','যোগ করুন'));
+  else if(type==='user') showModalHTML('<i class="fas fa-user-plus"></i><span>নতুন ব্যবহারকারী যোগ করার নিয়ম</span>',
+    '<div style="font-size:.82rem;line-height:1.9;color:var(--tm);"><ol style="padding-left:1.2rem;"><li>Supabase Dashboard → <b>Authentication → Users → Add user</b> এ গিয়ে ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি করুন।</li><li>এখানে ফিরে এসে তালিকায় নতুন ব্যবহারকারী দেখবেন (অবস্থা: <b>অপেক্ষমান</b>)।</li><li>তার <b>রোল</b> নির্বাচন করুন — সক্রিয় হয়ে যাবে।</li></ol><div class="perm-notice" style="margin-top:.8rem;"><i class="fas fa-shield-alt"></i>নিরাপত্তার জন্য ব্যবহারকারী তৈরি ও ডিলিট শুধু Supabase Dashboard থেকে হয়।</div></div>');
+}
+
+/* ----- saves ----- */
+async function saveFatwa(){
+  const q=v('m-q').trim(); if(q.length<3){ toast('প্রশ্ন লিখুন','wn'); return; }
+  if(await run(()=>SiteDB.save('fatwas',{question:q,category:v('m-cat'),answer:v('m-ans'),evidence:v('m-ev'),status:forceStatus(v('m-st'))}))){ closeModal(); await reload(); toast(isEditor()?'খসড়া হিসেবে সংরক্ষিত হয়েছে':'ফতোয়া সংরক্ষিত হয়েছে'); }
+}
+async function saveArticle(){
+  const t=v('m-title-ar').trim(); if(t.length<3){ toast('শিরোনাম লিখুন','wn'); return; }
+  const pdf=urlField('m-a-pdf'); if(pdf===null) return;
+  if(await run(()=>SiteDB.save('articles',{title:t,category:v('m-a-cat'),excerpt:v('m-a-exc'),content:v('m-a-content'),pdf_url:pdf,file_name:v('m-a-pdfname'),status:forceStatus(v('m-a-st'))}))){ closeModal(); await reload(); toast('প্রবন্ধ সংরক্ষিত হয়েছে'); }
+}
+async function saveBook(){
+  const bn=v('m-b-bn').trim(); if(bn.length<2){ toast('বইয়ের নাম লিখুন','wn'); return; }
+  const pdf=urlField('m-b-pdf'); if(pdf===null) return; const rd=urlField('m-b-read'); if(rd===null) return;
+  if(await run(()=>SiteDB.save('books',{title_bn:bn,title_ar:v('m-b-ar'),edition:v('m-b-ed'),pages:parseInt(v('m-b-pg'))||0,year:v('m-b-yr'),description:v('m-b-desc'),pdf_url:pdf,file_name:v('m-b-pdfname'),read_url:rd,cover_color:SiteDB.get().books.length%6,status:forceStatus(v('m-b-st'))}))){ closeModal(); await reload(); toast('বই সংরক্ষিত হয়েছে'); }
+}
+async function saveVideo(){
+  const t=v('m-v-ti').trim(); if(t.length<3){ toast('শিরোনাম লিখুন','wn'); return; }
+  const yt=urlField('m-v-yt'); if(yt===null) return;
+  if(await run(()=>SiteDB.save('videos',{title:t,yt_url:yt,type:'YouTube',category:v('m-v-cat'),duration:v('m-v-dur'),status:forceStatus('published')}))){ closeModal(); await reload(); toast('ভিডিও সংরক্ষিত হয়েছে'); }
+}
+
+/* ----- edits ----- */
+function openEditFatwa(id){
+  const f=SiteDB.get().fatwas.find(x=>x.id===id); if(!f) return;
+  showModalHTML('<i class="fas fa-pen"></i><span>ফতোয়া সম্পাদনা</span>',
+    '<div class="frs"><label class="lbl">প্রশ্ন</label><textarea class="inp" id="e-q" rows="2">'+esc(f.question)+'</textarea></div>'+
+    '<div class="frs"><label class="lbl">বিভাগ</label><select class="inp" id="e-cat">'+catOpts(f.category)+'</select></div>'+
+    '<div class="frs"><label class="lbl">উত্তর</label><textarea class="inp" id="e-ans" rows="4">'+esc(f.answer)+'</textarea></div>'+
+    '<div class="frs"><label class="lbl">দলিল</label><input class="inp" id="e-ev" value="'+esc(f.evidence)+'"></div>'+
+    '<div class="frs"><label class="lbl">স্ট্যাটাস</label><select class="inp" id="e-st">'+statOpts(f.status)+'</select></div>'+btnRow('updateFatwa('+Number(id)+')','আপডেট'));
+}
+async function updateFatwa(id){
+  if(await run(()=>SiteDB.save('fatwas',{id:id,question:v('e-q'),category:v('e-cat'),answer:v('e-ans'),evidence:v('e-ev'),status:forceStatus(v('e-st'))}))){ closeModal(); await reload(); toast('ফতোয়া আপডেট হয়েছে'); }
+}
+function openEditArticle(id){
+  const a=SiteDB.get().articles.find(x=>x.id===id); if(!a) return;
+  showModalHTML('<i class="fas fa-pen"></i><span>প্রবন্ধ সম্পাদনা</span>',
+    '<div class="frs"><label class="lbl">শিরোনাম</label><input class="inp" id="ea-ti" value="'+esc(a.title)+'"></div>'+
+    '<div class="frs"><label class="lbl">বিভাগ</label><input class="inp" id="ea-cat" value="'+esc(a.category)+'"></div>'+
+    '<div class="frs"><label class="lbl">সারসংক্ষেপ</label><textarea class="inp" id="ea-exc" rows="2">'+esc(a.excerpt)+'</textarea></div>'+
+    '<div class="frs"><label class="lbl">পূর্ণ লেখা</label><textarea class="inp" id="ea-content" rows="4">'+esc(a.content)+'</textarea></div>'+
+    '<div class="frs"><label class="lbl">PDF</label>'+uploadBlock('eau','ea-pdf','ea-pdfname',a.pdf_url,a.file_name)+'</div>'+
+    '<div class="frs"><label class="lbl">স্ট্যাটাস</label><select class="inp" id="ea-st">'+statOpts(a.status)+'</select></div>'+btnRow('updateArticle('+Number(id)+')','আপডেট'),
+    ()=>setupFileUpload('eau','ea-pdf','ea-pdfname','articles'));
+}
+async function updateArticle(id){
+  const pdf=urlField('ea-pdf'); if(pdf===null) return;
+  if(await run(()=>SiteDB.save('articles',{id:id,title:v('ea-ti'),category:v('ea-cat'),excerpt:v('ea-exc'),content:v('ea-content'),pdf_url:pdf,file_name:v('ea-pdfname'),status:forceStatus(v('ea-st'))}))){ closeModal(); await reload(); toast('প্রবন্ধ আপডেট হয়েছে'); }
+}
+function openEditBook(id){
+  const b=SiteDB.get().books.find(x=>x.id===id); if(!b) return;
+  showModalHTML('<i class="fas fa-pen"></i><span>বই সম্পাদনা</span>',
+    '<div class="frs"><label class="lbl">বাংলা নাম</label><input class="inp" id="eb-bn" value="'+esc(b.title_bn)+'"></div>'+
+    '<div class="frs"><label class="lbl">আরবি নাম</label><input class="inp" id="eb-ar" dir="rtl" value="'+esc(b.title_ar)+'"></div>'+
+    '<div class="fr"><div><label class="lbl">সংস্করণ</label><input class="inp" id="eb-ed" value="'+esc(b.edition)+'"></div><div><label class="lbl">পৃষ্ঠা</label><input class="inp" id="eb-pg" type="number" value="'+Number(b.pages||0)+'"></div></div>'+
+    '<div class="fr"><div><label class="lbl">সাল</label><input class="inp" id="eb-yr" value="'+esc(b.year)+'"></div><div><label class="lbl">স্ট্যাটাস</label><select class="inp" id="eb-st">'+statOpts(b.status)+'</select></div></div>'+
+    '<div class="frs"><label class="lbl">বিবরণ</label><textarea class="inp" id="eb-desc" rows="3">'+esc(b.desc)+'</textarea></div>'+
+    '<div class="frs"><label class="lbl">PDF</label>'+uploadBlock('ebu','eb-pdf','eb-pdfname',b.pdf_url,b.file_name)+'</div>'+
+    '<div class="frs"><label class="lbl">অনলাইনে পড়ার লিংক</label><input class="inp" id="eb-read" value="'+esc(b.read_url)+'"></div>'+btnRow('updateBook('+Number(id)+')','আপডেট'),
+    ()=>setupFileUpload('ebu','eb-pdf','eb-pdfname','books'));
+}
+async function updateBook(id){
+  const pdf=urlField('eb-pdf'); if(pdf===null) return; const rd=urlField('eb-read'); if(rd===null) return;
+  if(await run(()=>SiteDB.save('books',{id:id,title_bn:v('eb-bn'),title_ar:v('eb-ar'),edition:v('eb-ed'),pages:parseInt(v('eb-pg'))||0,year:v('eb-yr'),description:v('eb-desc'),pdf_url:pdf,file_name:v('eb-pdfname'),read_url:rd,status:forceStatus(v('eb-st'))}))){ closeModal(); await reload(); toast('বই আপডেট হয়েছে'); }
+}
+function openEditVideo(id){
+  const x=SiteDB.get().videos.find(y=>y.id===id); if(!x) return;
+  showModalHTML('<i class="fas fa-pen"></i><span>ভিডিও সম্পাদনা</span>',
+    '<div class="frs"><label class="lbl">শিরোনাম</label><input class="inp" id="ev-ti" value="'+esc(x.title)+'"></div>'+
+    '<div class="frs"><label class="lbl">YouTube লিংক</label><input class="inp" id="ev-yt" value="'+esc(x.yt_url)+'"></div>'+
+    '<div class="fr"><div><label class="lbl">বিভাগ</label><input class="inp" id="ev-cat" value="'+esc(x.category)+'"></div><div><label class="lbl">সময়কাল</label><input class="inp" id="ev-dur" value="'+esc(x.duration)+'"></div></div>'+btnRow('updateVideo('+Number(id)+')','আপডেট'));
+}
+async function updateVideo(id){
+  const yt=urlField('ev-yt'); if(yt===null) return;
+  if(await run(()=>SiteDB.save('videos',{id:id,title:v('ev-ti'),yt_url:yt,category:v('ev-cat'),duration:v('ev-dur'),status:forceStatus('published')}))){ closeModal(); await reload(); toast('ভিডিও আপডেট হয়েছে'); }
+}
+
+/* ----- questions & messages ----- */
+function openAnswerQ(id){
+  const q=SiteDB.get().questions.find(x=>x.id===id); if(!q) return;
+  const contact=[q.email,q.mobile].filter(Boolean).map(esc).join(' · ');
+  showModalHTML('<i class="fas fa-reply"></i><span>প্রশ্ন ও উত্তর</span>',
+    '<div class="frs" style="background:var(--bg);border-radius:8px;padding:.9rem;border:1.5px solid var(--bd);"><div style="font-size:.68rem;color:var(--tl);margin-bottom:.35rem;">'+esc(q.name)+(contact?' · '+contact:'')+' · '+esc(q.category)+'</div><div style="font-size:.85rem;font-weight:600;color:var(--td);">'+esc(q.subject)+'</div>'+(q.detail?'<div style="font-size:.78rem;color:var(--tm);margin-top:.35rem;white-space:pre-wrap;">'+esc(q.detail)+'</div>':'')+'</div>'+
+    (isPub()?
+    '<div class="frs"><label class="lbl">উত্তর</label><textarea class="inp" id="ans-txt" rows="5">'+esc(q.answer)+'</textarea></div>'+
+    '<div class="frs"><label class="lbl">দলিল</label><input class="inp" id="ans-ev" placeholder="কুরআন ও হাদিসের রেফারেন্স"></div>'+
+    '<label style="display:flex;align-items:center;gap:.4rem;font-size:.78rem;cursor:pointer;margin-bottom:.8rem;"><input type="checkbox" id="ans-pub" style="accent-color:var(--em);"> ফতোয়া হিসেবে ওয়েবসাইটে প্রকাশ করুন</label>'+btnRow('answerQuestion('+Number(id)+')','উত্তর সংরক্ষণ')
+    :'<div class="perm-notice"><i class="fas fa-lock"></i>উত্তর দেওয়ার অনুমতি শুধু মুফতি/অ্যাডমিনের।</div>'));
+}
+async function answerQuestion(id){
+  const q=SiteDB.get().questions.find(x=>x.id===id); const ans=v('ans-txt').trim();
+  if(!q||!ans){ toast('উত্তর লিখুন','wn'); return; }
+  const pub=document.getElementById('ans-pub').checked, ev=v('ans-ev');
+  const ok=await run(async()=>{
+    await SiteDB.save('questions',{id:id,status:'answered',answer:ans});
+    if(pub) await SiteDB.save('fatwas',{question:q.subject,category:q.category,answer:ans,evidence:ev,status:'published'});
+  });
+  if(ok){ closeModal(); await reload(); toast(pub?'উত্তর সংরক্ষিত ও ফতোয়া প্রকাশিত হয়েছে':'উত্তর সংরক্ষিত হয়েছে'); }
+}
+function viewMessage(id){
+  const m=SiteDB.get().messages.find(x=>x.id===id); if(!m) return;
+  showModalHTML('<i class="fas fa-envelope"></i><span>বার্তা</span>','<div style="font-size:.8rem;color:var(--tl);margin-bottom:.5rem;">'+esc(m.name)+' · '+esc(m.email)+' · '+esc(m.date)+'</div><div style="font-size:.88rem;line-height:1.9;color:var(--td);white-space:pre-wrap;">'+esc(m.message)+'</div>');
+}
+
+/* ================= NAVIGATION ================= */
+const vtitles={dashboard:'ড্যাশবোর্ড',fatwas:'ফতোয়া',questions:'প্রশ্নসমূহ',messages:'বার্তা',articles:'প্রবন্ধ',books:'বই',videos:'ভিডিও',scholar:'জীবনী সম্পাদনা',users:'ব্যবহারকারী',settings:'সেটিংস'};
+function gV(n,btn){
+  if(!currentSession) return;
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('act'));
+  document.getElementById('v-'+n).classList.add('act');
+  document.querySelectorAll('.sl-btn').forEach(b=>b.classList.remove('act'));
+  if(btn) btn.classList.add('act');
+  document.getElementById('bc-top').innerHTML='<span class="cur">'+esc(vtitles[n]||n)+'</span>';
+  if(window.innerWidth<768){ document.getElementById('sb').classList.remove('mob-open'); const ov=document.getElementById('sb-overlay'); if(ov) ov.classList.remove('vis'); }
+}
+let collapsed=false;
+function togSB(){
+  if(window.innerWidth<768){
+    document.getElementById('sb').classList.toggle('mob-open');
+    let ov=document.getElementById('sb-overlay');
+    if(!ov){ ov=document.createElement('div'); ov.id='sb-overlay'; document.body.appendChild(ov); ov.onclick=()=>{document.getElementById('sb').classList.remove('mob-open');ov.classList.remove('vis');}; }
+    ov.classList.toggle('vis');
+  } else { collapsed=!collapsed; document.getElementById('sb').classList.toggle('col',collapsed); document.getElementById('main').classList.toggle('exp',collapsed); }
+}
+async function refreshAll(){ await reload(); toast('ডেটা রিফ্রেশ হয়েছে'); }
+
+/* ================= REPORT ================= */
+function openReport(){
+  const db=SiteDB.get(), now=new Date().toLocaleDateString('bn-BD');
+  const style='<style>body{font-family:Arial,sans-serif;color:#1a1a2e;padding:2rem;max-width:900px;margin:0 auto;}h1{color:#0a4a3a;border-bottom:3px solid #c9a227;padding-bottom:.5rem;}h2{color:#0a4a3a;margin-top:1.5rem;border-left:4px solid #c9a227;padding-left:.7rem;}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.82rem;}th{background:#0a4a3a;color:#e4b84a;padding:.5rem .7rem;text-align:left;}td{padding:.45rem .7rem;border-bottom:1px solid #ede8df;}tr:nth-child(even){background:#f7f3ec;}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}.b{background:#e8f5f0;border-radius:8px;padding:1rem;text-align:center;}.n{font-size:2rem;font-weight:700;color:#0a4a3a;}</style>';
+  const html='<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>সারসংক্ষেপ রিপোর্ট</title>'+style+'</head><body><h1>সারসংক্ষেপ রিপোর্ট</h1><p>তারিখ: '+esc(now)+' | তৈরি করেছেন: '+esc(currentSession.name)+'</p><div class="g"><div class="b"><div class="n">'+db.fatwas.length+'</div>ফতোয়া</div><div class="b"><div class="n">'+db.questions.length+'</div>প্রশ্ন</div><div class="b"><div class="n">'+db.books.length+'</div>বই</div></div><h2>ফতোয়া তালিকা</h2><table><thead><tr><th>#</th><th>প্রশ্ন</th><th>বিভাগ</th><th>স্ট্যাটাস</th></tr></thead><tbody>'+db.fatwas.map((f,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(f.question)+'</td><td>'+esc(f.category)+'</td><td>'+esc(f.status)+'</td></tr>').join('')+'</tbody></table></body></html>';
+  const w=window.open('','_blank','width=900,height=700');
+  if(!w){ toast('পপ-আপ ব্লক করা আছে — ব্রাউজারে অনুমতি দিন','wn'); return; }
+  w.document.write(html); w.document.close(); setTimeout(()=>w.print(),500);
+}
+
+boot();
+</script>
+</body>
+</html>
