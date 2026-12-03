@@ -92,7 +92,12 @@
         return true;
       } catch (e) {
         console.error(e);
-        banner('ডেটা লোড করা যায়নি। ইন্টারনেট বা Supabase সেটআপ পরীক্ষা করুন।');
+        var m = String((e && e.message) || ''), c = String((e && (e.code || e.status)) || ''), h = '';
+        if (c === '42501' || /permission denied/i.test(m)) h = 'টেবিলের অনুমতি (GRANT) নেই — fix-grants.sql চালান।';
+        else if (c === 'PGRST205' || c === '42P01' || /does not exist|schema cache/i.test(m)) h = 'টেবিল পাওয়া যায়নি — supabase-schema.sql রান করা হয়েছে কিনা দেখুন।';
+        else if (/invalid api key|jwt/i.test(m) || c === '401') h = 'API key ভুল — config.js পরীক্ষা করুন।';
+        else if (/failed to fetch|network/i.test(m)) h = 'Supabase URL ভুল, প্রজেক্ট pause, অথবা ইন্টারনেট সমস্যা।';
+        banner('ডেটা লোড করা যায়নি। ' + h + ' [' + (c ? c + ': ' : '') + m.slice(0, 140) + ']');
         return false;
       }
     },
