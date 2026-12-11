@@ -141,6 +141,14 @@ textarea.inp{resize:vertical;min-height:85px;}
 .auth-box a{background:linear-gradient(135deg,#c9a227,#e4b84a);color:#0a4a3a;padding:.65rem 1.8rem;border-radius:50px;font-weight:700;text-decoration:none;font-size:.85rem;display:inline-block;}
 #session-info{display:flex;align-items:center;gap:.45rem;font-size:.72rem;color:rgba(0,0,0,.7);background:var(--emp);border:1px solid rgba(10,74,58,.15);border-radius:8px;padding:.26rem .65rem;flex-shrink:0;}
 #session-info strong{color:var(--em);}
+.thumb-prev{margin-top:.6rem;}
+.thumb-prev:empty{display:none;}
+.thumb-prev img{max-height:150px;max-width:100%;border-radius:8px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.15);}
+.thumb-note{font-size:.68rem;color:var(--tl);margin-top:.3rem;}
+.hint{font-size:.7rem;color:var(--tl);margin:-.2rem 0 .5rem;line-height:1.6;}
+.dev-credit{text-align:center;margin:2rem 0 .5rem;padding-top:1rem;border-top:1px solid var(--bd);font-size:.74rem;line-height:1.8;color:var(--tl);}
+.dev-credit a{color:var(--em);text-decoration:none;font-weight:600;}
+.dev-credit a:hover{text-decoration:underline;}
 </style>
 </head>
 <body>
@@ -297,6 +305,7 @@ textarea.inp{resize:vertical;min-height:85px;}
    </div>
   </div>
 
+  <div class="dev-credit">Developed by Muhammad Nazmus Sakib<br><span class="dev-mail" data-u="nazmus2202" data-d="gmail.com"></span></div>
  </div>
 </div>
 
@@ -340,6 +349,7 @@ function friendlyError(e){
   const m=(e&&e.message)||String(e);
   if(/row-level security|permission|policy|not allowed/i.test(m)) return 'এই কাজের অনুমতি আপনার রোলে নেই';
   if(/JWT|expired|not authenticated/i.test(m)) return 'সেশন শেষ হয়েছে — আবার লগইন করুন';
+  if(/thumb_url|PGRST204/i.test(m)) return 'ডাটাবেস আপডেট বাকি — migration-thumbnails.sql চালান (Supabase → SQL Editor)';
   if(/violates check constraint/i.test(m)) return 'তথ্য সঠিক নয় (লিংক http/https হতে হবে, লেখা খুব ছোট/বড় হতে পারে)';
   if(/Failed to fetch|network/i.test(m)) return 'ইন্টারনেট সংযোগ নেই';
   return 'ব্যর্থ হয়েছে: '+m;
@@ -426,7 +436,7 @@ function renderBooks(db){
   document.getElementById('b-tbody').innerHTML=db.books.map(b=>'<tr><td class="tid">#'+Number(b.id)+'</td><td><div class="tbold">'+esc(b.title_bn)+'</div></td><td>'+(b.pdf_url?'<span class="bs bp"><i class="fas fa-check"></i></span>':'<span class="bs bd">নেই</span>')+'</td><td>'+(b.read_url?'<span class="bs bp"><i class="fas fa-check"></i></span>':'<span class="bs bd">নেই</span>')+'</td><td>'+esc(b.year)+'</td><td>'+(SB[b.status]||'')+'</td><td><div class="acts">'+editBtn('openEditBook',b.id)+delBtn('books',b.id)+'</div></td></tr>').join('')||emptyRow(7);
 }
 function renderVideos(db){
-  document.getElementById('vid-tbody').innerHTML=db.videos.map(x=>'<tr><td class="tid">#'+Number(x.id)+'</td><td><div class="tbold ttr">'+esc(x.title)+'</div></td><td>'+(x.yt_url?'<span class="bs bp"><i class="fas fa-check"></i> যুক্ত</span>':'<span class="bs bd">নেই</span>')+'</td><td style="font-size:.72rem;">'+esc(x.duration)+'</td><td style="font-size:.72rem;">'+Number(x.views||0).toLocaleString()+'</td><td><div class="acts">'+editBtn('openEditVideo',x.id)+delBtn('videos',x.id)+'</div></td></tr>').join('')||emptyRow(6);
+  document.getElementById('vid-tbody').innerHTML=db.videos.map(x=>'<tr><td class="tid">#'+Number(x.id)+'</td><td><div class="tbold ttr">'+esc(x.title)+'</div></td><td>'+(x.yt_url?'<span class="bs bp"><i class="fas fa-check"></i> যুক্ত</span>':'<span class="bs bd">নেই</span>')+'</td><td style="font-size:.72rem;">'+esc(x.duration||'—')+'</td><td style="font-size:.72rem;">'+Number(x.views||0).toLocaleString()+'</td><td><div class="acts">'+editBtn('openEditVideo',x.id)+delBtn('videos',x.id)+'</div></td></tr>').join('')||emptyRow(6);
 }
 function renderUsers(db){
   const el=document.getElementById('u-tbody');
@@ -518,6 +528,79 @@ function setupFileUpload(p,urlId,nameId,folder){
   }
 }
 
+function imageBlock(p,urlId,cur){
+  return '<div class="upload-zone" id="'+p+'-zone"><i class="fas fa-image"></i><div class="uz-text">ছবি আপলোড (ক্লিক বা টেনে আনুন)</div><div class="uz-sub">JPG / PNG / WEBP, সর্বোচ্চ ৫MB</div></div>'+
+   '<input type="file" id="'+p+'-input" accept="image/jpeg,image/png,image/webp" style="display:none;">'+
+   '<div class="thumb-prev" id="'+p+'-preview"></div>'+
+   '<div class="url-alt"><hr>অথবা ছবির লিংক দিন<hr></div>'+
+   '<input class="inp" id="'+urlId+'" placeholder="https://..." value="'+esc(cur||'')+'">';
+}
+function setupImageUpload(p,urlId,folder,fallbackFn){
+  const zone=document.getElementById(p+'-zone'), input=document.getElementById(p+'-input'), prev=document.getElementById(p+'-preview'), url=document.getElementById(urlId);
+  if(!zone) return function(){};
+  function refresh(){
+    const own=safeUrl(url.value), fb=(!own&&fallbackFn)?fallbackFn():'', src=own||fb;
+    prev.textContent='';
+    if(!src) return;
+    const im=document.createElement('img'); im.src=src; im.alt=''; im.onerror=()=>{im.remove();}; prev.appendChild(im);
+    if(!own&&fb){ const n=document.createElement('div'); n.className='thumb-note'; n.textContent='YouTube-এর থাম্বনেইল ব্যবহার হবে (নিজের ছবি দিলে সেটাই ব্যবহার হবে)'; prev.appendChild(n); }
+  }
+  zone.addEventListener('click',()=>input.click());
+  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag');});
+  zone.addEventListener('dragleave',()=>zone.classList.remove('drag'));
+  zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('drag');if(e.dataTransfer.files.length)handle(e.dataTransfer.files[0]);});
+  input.addEventListener('change',e=>{if(e.target.files.length)handle(e.target.files[0]);});
+  url.addEventListener('input',refresh);
+  async function handle(file){
+    if(['image/jpeg','image/png','image/webp'].indexOf(file.type)===-1){ toast('শুধু JPG, PNG বা WEBP ছবি দিন','wn'); return; }
+    if(file.size>5*1024*1024){ toast('ছবি ৫MB এর বেশি হতে পারবে না','wn'); return; }
+    prev.textContent='আপলোড হচ্ছে…';
+    try{ const r=await SiteDB.uploadFile(file,folder); url.value=r.url; refresh(); toast('ছবি আপলোড হয়েছে — এখন সংরক্ষণ করুন'); }
+    catch(e){ console.error(e); refresh(); toast(friendlyError(e),'wn'); }
+  }
+  refresh();
+  return refresh;
+}
+
+/* ---- video duration: read it from YouTube (best effort; blank if it cannot be read) ---- */
+let _ytPromise=null;
+function loadYT(){
+  if(window.YT&&window.YT.Player) return Promise.resolve(window.YT);
+  if(_ytPromise) return _ytPromise;
+  _ytPromise=new Promise((resolve,reject)=>{
+    const prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=()=>{ try{ if(prev) prev(); }catch(e){} resolve(window.YT); };
+    const sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; sc.onerror=()=>reject(new Error('YouTube API blocked'));
+    document.head.appendChild(sc);
+    setTimeout(()=>reject(new Error('YouTube API timeout')),10000);
+  }).catch(e=>{ _ytPromise=null; throw e; });
+  return _ytPromise;
+}
+function fmtDur(sec){
+  sec=Math.round(sec); const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60, p=n=>String(n).padStart(2,'0');
+  return h?h+':'+p(m)+':'+p(s):m+':'+p(s);
+}
+async function detectDuration(videoId,timeoutMs){
+  const YT=await loadYT();
+  return new Promise(resolve=>{
+    const holder=document.createElement('div'); holder.style.cssText='position:fixed;left:-9999px;top:0;width:200px;height:120px;overflow:hidden;';
+    const slot=document.createElement('div'); holder.appendChild(slot); document.body.appendChild(holder);
+    let done=false, player=null, iv=null, timer=null;
+    function finish(d){
+      if(done) return; done=true; clearInterval(iv); clearTimeout(timer);
+      try{ player&&player.destroy(); }catch(e){}
+      holder.remove(); resolve(d>0?fmtDur(d):'');
+    }
+    timer=setTimeout(()=>finish(0),timeoutMs||12000);
+    function read(){ try{ const d=player&&player.getDuration&&player.getDuration(); if(d>0) finish(d); }catch(e){} }
+    player=new YT.Player(slot,{videoId:videoId,width:200,height:120,playerVars:{controls:0,playsinline:1,mute:1},events:{
+      onReady:()=>{ let n=0; iv=setInterval(()=>{ read(); n++; if(n===8){ try{ player.mute(); player.playVideo(); }catch(e){} } },300); },
+      onStateChange:()=>read(),
+      onError:()=>finish(0)
+    }});
+  });
+}
+
 /* ================= MODALS ================= */
 const catOpts=sel=>(SiteDB.get().categories||[]).map(c=>'<option value="'+esc(c.slug)+'"'+(sel===c.slug?' selected':'')+'>'+esc(c.name)+'</option>').join('');
 const statOpts=sel=>'<option value="published"'+(sel==='published'?' selected':'')+'>প্রকাশিত (সবার জন্য দৃশ্যমান)</option><option value="draft"'+(sel==='draft'?' selected':'')+'>খসড়া (গোপন)</option>';
@@ -554,13 +637,16 @@ function openModal(type){
     '<div class="fr"><div><label class="lbl">সংস্করণ</label><input class="inp" id="m-b-ed" placeholder="১ম"></div><div><label class="lbl">পৃষ্ঠা</label><input class="inp" id="m-b-pg" type="number" min="0"></div></div>'+
     '<div class="fr"><div><label class="lbl">প্রকাশ সাল</label><input class="inp" id="m-b-yr" placeholder="২০২৪"></div><div><label class="lbl">স্ট্যাটাস</label><select class="inp" id="m-b-st">'+statOpts('published')+'</select></div></div>'+
     '<div class="frs"><label class="lbl">বিবরণ</label><textarea class="inp" id="m-b-desc" rows="2"></textarea></div>'+
+    '<div class="frs"><label class="lbl">বইয়ের ছবি / কভার (ঐচ্ছিক)</label>'+imageBlock('bi','m-b-thumb','')+'</div>'+
     '<div class="frs"><label class="lbl">বইয়ের PDF (ডাউনলোডের জন্য)</label>'+uploadBlock('bu','m-b-pdf','m-b-pdfname','','')+'</div>'+
     '<div class="frs"><label class="lbl">অনলাইনে পড়ার লিংক (ঐচ্ছিক)</label><input class="inp" id="m-b-read" placeholder="https://..."></div>'+btnRow('saveBook()','সংরক্ষণ'),
-    ()=>setupFileUpload('bu','m-b-pdf','m-b-pdfname','books'));
+    ()=>{ setupFileUpload('bu','m-b-pdf','m-b-pdfname','books'); setupImageUpload('bi','m-b-thumb','thumbs'); });
   else if(type==='video') showModalHTML('<i class="fas fa-video"></i><span>নতুন ভিডিও</span>',
     '<div class="frs"><label class="lbl">শিরোনাম</label><input class="inp" id="m-v-ti" maxlength="300"></div>'+
     '<div class="frs"><label class="lbl">YouTube লিংক</label><input class="inp" id="m-v-yt" placeholder="https://youtube.com/watch?v=..."></div>'+
-    '<div class="fr"><div><label class="lbl">বিভাগ</label><input class="inp" id="m-v-cat" placeholder="সিয়াম / হজ / ..."></div><div><label class="lbl">সময়কাল</label><input class="inp" id="m-v-dur" placeholder="45:22"></div></div>'+btnRow('saveVideo()','যোগ করুন'));
+    '<div class="frs"><label class="lbl">বিভাগ</label><input class="inp" id="m-v-cat" placeholder="সিয়াম / হজ / ..."></div>'+
+    '<div class="frs"><label class="lbl">থাম্বনেইল ছবি (ঐচ্ছিক)</label><div class="hint">ফাঁকা রাখলে YouTube-এর থাম্বনেইল নিজে থেকেই ব্যবহার হবে। ভিডিওর সময়কাল সংরক্ষণের সময় YouTube থেকে নিজে বের করা হবে।</div>'+imageBlock('vi','m-v-thumb','')+'</div>'+btnRow('saveVideo()','যোগ করুন'),
+    ()=>{ const rf=setupImageUpload('vi','m-v-thumb','thumbs',()=>{const id=ytId(v('m-v-yt'));return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'';}); document.getElementById('m-v-yt').addEventListener('input',rf); });
   else if(type==='user') showModalHTML('<i class="fas fa-user-plus"></i><span>নতুন ব্যবহারকারী যোগ করার নিয়ম</span>',
     '<div style="font-size:.82rem;line-height:1.9;color:var(--tm);"><ol style="padding-left:1.2rem;"><li>Supabase Dashboard → <b>Authentication → Users → Add user</b> এ গিয়ে ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি করুন।</li><li>এখানে ফিরে এসে তালিকায় নতুন ব্যবহারকারী দেখবেন (অবস্থা: <b>অপেক্ষমান</b>)।</li><li>তার <b>রোল</b> নির্বাচন করুন — সক্রিয় হয়ে যাবে।</li></ol><div class="perm-notice" style="margin-top:.8rem;"><i class="fas fa-shield-alt"></i>নিরাপত্তার জন্য ব্যবহারকারী তৈরি ও ডিলিট শুধু Supabase Dashboard থেকে হয়।</div></div>');
 }
@@ -577,13 +663,24 @@ async function saveArticle(){
 }
 async function saveBook(){
   const bn=v('m-b-bn').trim(); if(bn.length<2){ toast('বইয়ের নাম লিখুন','wn'); return; }
-  const pdf=urlField('m-b-pdf'); if(pdf===null) return; const rd=urlField('m-b-read'); if(rd===null) return;
-  if(await run(()=>SiteDB.save('books',{title_bn:bn,title_ar:v('m-b-ar'),edition:v('m-b-ed'),pages:parseInt(v('m-b-pg'))||0,year:v('m-b-yr'),description:v('m-b-desc'),pdf_url:pdf,file_name:v('m-b-pdfname'),read_url:rd,cover_color:SiteDB.get().books.length%6,status:forceStatus(v('m-b-st'))}))){ closeModal(); await reload(); toast('বই সংরক্ষিত হয়েছে'); }
+  const pdf=urlField('m-b-pdf'); if(pdf===null) return; const rd=urlField('m-b-read'); if(rd===null) return; const th=urlField('m-b-thumb'); if(th===null) return;
+  if(await run(()=>SiteDB.save('books',{title_bn:bn,title_ar:v('m-b-ar'),edition:v('m-b-ed'),pages:parseInt(v('m-b-pg'))||0,year:v('m-b-yr'),description:v('m-b-desc'),pdf_url:pdf,file_name:v('m-b-pdfname'),read_url:rd,thumb_url:th,cover_color:SiteDB.get().books.length%6,status:forceStatus(v('m-b-st'))}))){ closeModal(); await reload(); toast('বই সংরক্ষিত হয়েছে'); }
+}
+let savingVideo=false;
+async function autoDuration(url){
+  const id=ytId(url); if(!id) return '';
+  toast('YouTube থেকে ভিডিওর সময়কাল বের করা হচ্ছে… (কয়েক সেকেন্ড লাগতে পারে)');
+  try{ return await detectDuration(id); }catch(e){ console.error(e); return ''; }
 }
 async function saveVideo(){
+  if(savingVideo) return;
   const t=v('m-v-ti').trim(); if(t.length<3){ toast('শিরোনাম লিখুন','wn'); return; }
-  const yt=urlField('m-v-yt'); if(yt===null) return;
-  if(await run(()=>SiteDB.save('videos',{title:t,yt_url:yt,type:'YouTube',category:v('m-v-cat'),duration:v('m-v-dur'),status:forceStatus('published')}))){ closeModal(); await reload(); toast('ভিডিও সংরক্ষিত হয়েছে'); }
+  const yt=urlField('m-v-yt'); if(yt===null) return; const th=urlField('m-v-thumb'); if(th===null) return;
+  savingVideo=true;
+  try{
+    const dur=await autoDuration(yt);
+    if(await run(()=>SiteDB.save('videos',{title:t,yt_url:yt,thumb_url:th,type:'YouTube',category:v('m-v-cat'),duration:dur,status:forceStatus('published')}))){ closeModal(); await reload(); toast('ভিডিও সংরক্ষিত হয়েছে'+(dur?' (সময়কাল: '+dur+')':'')); }
+  } finally { savingVideo=false; }
 }
 
 /* ----- edits ----- */
@@ -622,24 +719,34 @@ function openEditBook(id){
     '<div class="fr"><div><label class="lbl">সংস্করণ</label><input class="inp" id="eb-ed" value="'+esc(b.edition)+'"></div><div><label class="lbl">পৃষ্ঠা</label><input class="inp" id="eb-pg" type="number" value="'+Number(b.pages||0)+'"></div></div>'+
     '<div class="fr"><div><label class="lbl">সাল</label><input class="inp" id="eb-yr" value="'+esc(b.year)+'"></div><div><label class="lbl">স্ট্যাটাস</label><select class="inp" id="eb-st">'+statOpts(b.status)+'</select></div></div>'+
     '<div class="frs"><label class="lbl">বিবরণ</label><textarea class="inp" id="eb-desc" rows="3">'+esc(b.desc)+'</textarea></div>'+
+    '<div class="frs"><label class="lbl">বইয়ের ছবি / কভার</label>'+imageBlock('ebi','eb-thumb',b.thumb_url)+'</div>'+
     '<div class="frs"><label class="lbl">PDF</label>'+uploadBlock('ebu','eb-pdf','eb-pdfname',b.pdf_url,b.file_name)+'</div>'+
     '<div class="frs"><label class="lbl">অনলাইনে পড়ার লিংক</label><input class="inp" id="eb-read" value="'+esc(b.read_url)+'"></div>'+btnRow('updateBook('+Number(id)+')','আপডেট'),
-    ()=>setupFileUpload('ebu','eb-pdf','eb-pdfname','books'));
+    ()=>{ setupFileUpload('ebu','eb-pdf','eb-pdfname','books'); setupImageUpload('ebi','eb-thumb','thumbs'); });
 }
 async function updateBook(id){
-  const pdf=urlField('eb-pdf'); if(pdf===null) return; const rd=urlField('eb-read'); if(rd===null) return;
-  if(await run(()=>SiteDB.save('books',{id:id,title_bn:v('eb-bn'),title_ar:v('eb-ar'),edition:v('eb-ed'),pages:parseInt(v('eb-pg'))||0,year:v('eb-yr'),description:v('eb-desc'),pdf_url:pdf,file_name:v('eb-pdfname'),read_url:rd,status:forceStatus(v('eb-st'))}))){ closeModal(); await reload(); toast('বই আপডেট হয়েছে'); }
+  const pdf=urlField('eb-pdf'); if(pdf===null) return; const rd=urlField('eb-read'); if(rd===null) return; const th=urlField('eb-thumb'); if(th===null) return;
+  if(await run(()=>SiteDB.save('books',{id:id,title_bn:v('eb-bn'),title_ar:v('eb-ar'),edition:v('eb-ed'),pages:parseInt(v('eb-pg'))||0,year:v('eb-yr'),description:v('eb-desc'),pdf_url:pdf,file_name:v('eb-pdfname'),read_url:rd,thumb_url:th,status:forceStatus(v('eb-st'))}))){ closeModal(); await reload(); toast('বই আপডেট হয়েছে'); }
 }
 function openEditVideo(id){
   const x=SiteDB.get().videos.find(y=>y.id===id); if(!x) return;
   showModalHTML('<i class="fas fa-pen"></i><span>ভিডিও সম্পাদনা</span>',
     '<div class="frs"><label class="lbl">শিরোনাম</label><input class="inp" id="ev-ti" value="'+esc(x.title)+'"></div>'+
     '<div class="frs"><label class="lbl">YouTube লিংক</label><input class="inp" id="ev-yt" value="'+esc(x.yt_url)+'"></div>'+
-    '<div class="fr"><div><label class="lbl">বিভাগ</label><input class="inp" id="ev-cat" value="'+esc(x.category)+'"></div><div><label class="lbl">সময়কাল</label><input class="inp" id="ev-dur" value="'+esc(x.duration)+'"></div></div>'+btnRow('updateVideo('+Number(id)+')','আপডেট'));
+    '<div class="frs"><label class="lbl">বিভাগ</label><input class="inp" id="ev-cat" value="'+esc(x.category)+'"></div>'+
+    '<div class="frs"><label class="lbl">থাম্বনেইল ছবি</label><div class="hint">ফাঁকা রাখলে YouTube-এর থাম্বনেইল ব্যবহার হবে।'+(x.duration?' বর্তমান সময়কাল: '+esc(x.duration):'')+'</div>'+imageBlock('evi','ev-thumb',x.thumb_url)+'</div>'+btnRow('updateVideo('+Number(id)+')','আপডেট'),
+    ()=>{ const rf=setupImageUpload('evi','ev-thumb','thumbs',()=>{const id=ytId(v('ev-yt'));return id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'';}); document.getElementById('ev-yt').addEventListener('input',rf); });
 }
 async function updateVideo(id){
-  const yt=urlField('ev-yt'); if(yt===null) return;
-  if(await run(()=>SiteDB.save('videos',{id:id,title:v('ev-ti'),yt_url:yt,category:v('ev-cat'),duration:v('ev-dur'),status:forceStatus('published')}))){ closeModal(); await reload(); toast('ভিডিও আপডেট হয়েছে'); }
+  if(savingVideo) return;
+  const yt=urlField('ev-yt'); if(yt===null) return; const th=urlField('ev-thumb'); if(th===null) return;
+  const old=SiteDB.get().videos.find(x=>x.id===id)||{};
+  const row={id:id,title:v('ev-ti'),yt_url:yt,thumb_url:th,category:v('ev-cat'),status:forceStatus('published')};
+  savingVideo=true;
+  try{
+    if(yt!==old.yt_url||!old.duration) row.duration=await autoDuration(yt);
+    if(await run(()=>SiteDB.save('videos',row))){ closeModal(); await reload(); toast('ভিডিও আপডেট হয়েছে'); }
+  } finally { savingVideo=false; }
 }
 
 /* ----- questions & messages ----- */

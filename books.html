@@ -37,6 +37,10 @@ body{font-family:'Noto Serif Bengali',serif;background:var(--bg);color:var(--td)
 .book-card:hover{transform:translateY(-6px);box-shadow:0 10px 36px rgba(10,74,58,.16);}
 .book-cover{height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.1rem;position:relative;overflow:hidden;}
 .book-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.4));}
+.book-cover{height:auto;aspect-ratio:3/4;}
+.book-cover-img{padding:0;background:#f3efe6;}
+.book-cover-img::after{display:none;}
+.book-cover-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .cover-ar{font-family:'Amiri',serif;font-size:1.3rem;color:rgba(255,255,255,.9);direction:rtl;text-align:center;position:relative;z-index:1;margin-bottom:.35rem;}
 .cover-bn{font-size:.8rem;color:rgba(255,255,255,.85);text-align:center;position:relative;z-index:1;font-weight:600;}
 .book-body{padding:1.2rem;}
@@ -79,12 +83,15 @@ body{font-family:'Noto Serif Bengali',serif;background:var(--bg);color:var(--td)
 .no-result i{font-size:2.5rem;margin-bottom:.85rem;color:var(--bgd);}
 .pdf-viewer{width:100%;height:70vh;border:none;border-radius:9px;background:var(--bg);}
 @media(max-width:576px){.dl-grid{grid-template-columns:1fr;}.modal-body{padding:1rem;}.modal-header{padding:1rem;}.filter-row{flex-direction:column;align-items:stretch;}.fsearch{min-width:unset;}.pdf-viewer{height:55vh;}}
+.dev-credit{text-align:center;padding:1.1rem 1rem 1.5rem;font-size:.78rem;line-height:1.8;color:var(--tl);border-top:1px solid var(--bgd);background:var(--wh);}
+.dev-credit a{color:var(--em);text-decoration:none;font-weight:600;}
+.dev-credit a:hover{text-decoration:underline;}
 </style>
 </head>
 <body>
 <nav class="top-nav"><div class="container"><div class="nav-inner">
   <a href="index.html" class="nav-brand"><div class="nav-emblem">م</div><span class="nav-name">মুফতি আব্দুল লতিফ শেখ</span></a>
-  <div class="nav-links"><a href="index.html">হোম</a><a href="fatwa-archive.html">দারুল ইফতা</a><a href="books.html" class="act">বইসমূহ</a><a href="index.html#contact">যোগাযোগ</a></div>
+  <div class="nav-links"><a href="index.html">হোম</a><a href="articles.html">প্রবন্ধ</a><a href="books.html" class="act">বইসমূহ</a><a href="videos.html">ভিডিও</a><a href="fatwa-archive.html">দারুল ইফতা</a><a href="index.html#contact">যোগাযোগ</a></div>
 </div></div></nav>
 
 <div class="page-hero"><div class="container">
@@ -108,12 +115,19 @@ body{font-family:'Noto Serif Bengali',serif;background:var(--bg);color:var(--td)
   <div class="modal-box" id="modal-box"></div>
 </div>
 
+<footer class="dev-credit">Developed by Muhammad Nazmus Sakib<br><span class="dev-mail" data-u="nazmus2202" data-d="gmail.com"></span></footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="api.js"></script>
 <script>
 const COVERS=['linear-gradient(135deg,#0a4a3a,#1a7a5e)','linear-gradient(135deg,#7c4c00,#c9a227)','linear-gradient(135deg,#2c1654,#6b35a3)','linear-gradient(135deg,#1a2e4a,#2d5a8e)','linear-gradient(135deg,#4a1a0a,#a33d1a)','linear-gradient(135deg,#1a3a1a,#3a7a3a)'];
 
+function bookCoverHtml(b){
+  const th=safeUrl(b.thumb_url);
+  if(th) return `<div class="book-cover book-cover-img"><img src="${esc(th)}" alt="${esc(b.title_bn)}" loading="lazy"></div>`;
+  return `<div class="book-cover" style="background:${COVERS[(b.cover_color!=null?b.cover_color:b.id)%COVERS.length]}"><span class="cover-ar">${esc(b.title_ar||'')}</span><span class="cover-bn">${esc(b.title_bn)}</span></div>`;
+}
 let db;
 function init(){
   db=SiteDB.get();
@@ -141,9 +155,7 @@ function renderBooks(){
   }
   document.getElementById('books-grid').innerHTML=data.map((b,i)=>`
     <div class="col-sm-6 col-lg-4 col-xl-3"><div class="book-card">
-      <div class="book-cover" style="background:${COVERS[(b.cover_color!=null?b.cover_color:b.id)%COVERS.length]}">
-        <span class="cover-ar">${esc(b.title_ar||'')}</span><span class="cover-bn">${esc(b.title_bn)}</span>
-      </div>
+      ${bookCoverHtml(b)}
       <div class="book-body">
         <div class="book-title">${esc(b.title_bn)}</div>
         <div class="book-title-ar">${esc(b.title_ar||'')}</div>
@@ -167,6 +179,7 @@ function openBook(id){
   const pdfUrl = safeUrl(b.pdf_url), readUrl = safeUrl(b.read_url);
   const hasPdf = !!pdfUrl;
   const hasRead = !!readUrl;
+  const thumb = safeUrl(b.thumb_url);
 
   document.getElementById('modal-box').innerHTML=`
     <div class="modal-header">
@@ -178,6 +191,7 @@ function openBook(id){
       <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
     </div>
     <div class="modal-body">
+      ${thumb?`<div style="text-align:center;margin-bottom:1.1rem;"><img src="${esc(thumb)}" alt="" style="max-height:260px;max-width:100%;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.18);"></div>`:''}
       <div class="mb-section">
         <div class="mb-section-title"><i class="fas fa-info-circle"></i> বইয়ের পরিচিতি</div>
         <p>${esc(b.desc||'বিবরণ পাওয়া যায়নি।')}</p>

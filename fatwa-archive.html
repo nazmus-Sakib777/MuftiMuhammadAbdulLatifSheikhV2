@@ -95,12 +95,15 @@ body{font-family:'Noto Serif Bengali',serif;background:var(--bg);color:var(--td)
 .sb-toggle{display:none;background:var(--em);color:var(--gdl);border:none;border-radius:9px;padding:.5rem .8rem;font-size:.8rem;cursor:pointer;margin-bottom:1rem;align-items:center;gap:.4rem;width:100%;justify-content:center;}
 @media(max-width:900px){.main-layout{grid-template-columns:1fr;}.sidebar{order:2;}.content-area{order:1;}.sb-toggle{display:flex;}.sidebar-inner{display:none;}.sidebar-inner.open{display:block;}}
 @media(max-width:576px){.filter-bar{flex-direction:column;align-items:stretch;}.filter-bar .main-search{min-width:unset;}.dp-actions{padding:0 1rem 1rem;}.dp-body{padding:1rem;}.dp-header{padding:1rem;}.dp-q{font-size:.92rem;}}
+.dev-credit{text-align:center;padding:1.1rem 1rem 1.5rem;font-size:.78rem;line-height:1.8;color:var(--tl);border-top:1px solid var(--bgd);background:var(--wh);}
+.dev-credit a{color:var(--em);text-decoration:none;font-weight:600;}
+.dev-credit a:hover{text-decoration:underline;}
 </style>
 </head>
 <body>
 <nav class="top-nav"><div class="container"><div class="nav-inner">
   <a href="index.html" class="nav-brand"><div class="nav-emblem">م</div><span class="nav-name">মুফতি আব্দুল লতিফ শেখ</span></a>
-  <div class="nav-links"><a href="index.html">হোম</a><a href="fatwa-archive.html" class="act">দারুল ইফতা</a><a href="books.html">বইসমূহ</a><a href="index.html#contact">যোগাযোগ</a></div>
+  <div class="nav-links"><a href="index.html">হোম</a><a href="articles.html">প্রবন্ধ</a><a href="books.html">বইসমূহ</a><a href="videos.html">ভিডিও</a><a href="fatwa-archive.html" class="act">দারুল ইফতা</a><a href="index.html#contact">যোগাযোগ</a></div>
 </div></div></nav>
 
 <div class="page-hero"><div class="container">
@@ -143,6 +146,8 @@ body{font-family:'Noto Serif Bengali',serif;background:var(--bg);color:var(--td)
   </main>
  </div>
 </div>
+
+<footer class="dev-credit">Developed by Muhammad Nazmus Sakib<br><span class="dev-mail" data-u="nazmus2202" data-d="gmail.com"></span></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>

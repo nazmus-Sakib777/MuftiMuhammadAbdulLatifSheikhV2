@@ -6,16 +6,19 @@
 (function (global) {
   'use strict';
   var cfg = global.APP_CONFIG || {};
-  var configured = !!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY) &&
-    String(cfg.SUPABASE_URL).indexOf('PASTE') === -1 && String(cfg.SUPABASE_ANON_KEY).indexOf('PASTE') === -1;
-  var sb = (configured && global.supabase) ? global.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+  // Keep only https://xxxx.supabase.co — even if the pasted URL has /rest/v1, a trailing slash or spaces.
+  function cleanUrl(u) { try { return new URL(String(u).trim()).origin; } catch (e) { return ''; } }
+  var baseUrl = cleanUrl(cfg.SUPABASE_URL);
+  var apiKey = String(cfg.SUPABASE_ANON_KEY || '').trim();
+  var configured = !!(baseUrl && apiKey) && String(cfg.SUPABASE_URL).indexOf('PASTE') === -1 && apiKey.indexOf('PASTE') === -1;
+  var sb = (configured && global.supabase) ? global.supabase.createClient(baseUrl, apiKey) : null;
 
   var ROLE_LABELS = { super_admin: 'সুপার অ্যাডমিন', admin: 'অ্যাডমিন', mufti: 'মুফতি', editor: 'এডিটর', none: 'নিষ্ক্রিয়' };
   var COLS = {
     fatwas:   ['question', 'category', 'answer', 'evidence', 'status'],
     articles: ['title', 'category', 'excerpt', 'content', 'pdf_url', 'file_name', 'status'],
-    books:    ['title_bn', 'title_ar', 'edition', 'pages', 'year', 'description', 'toc', 'pdf_url', 'file_name', 'read_url', 'cover_color', 'status'],
-    videos:   ['title', 'yt_url', 'type', 'duration', 'category', 'status'],
+    books:    ['title_bn', 'title_ar', 'edition', 'pages', 'year', 'description', 'toc', 'pdf_url', 'file_name', 'read_url', 'thumb_url', 'cover_color', 'status'],
+    videos:   ['title', 'yt_url', 'thumb_url', 'type', 'duration', 'category', 'status'],
     questions:['name', 'email', 'mobile', 'category', 'subject', 'detail', 'status', 'answer'],
     messages: ['name', 'email', 'subject', 'message']
   };
@@ -26,6 +29,18 @@
     });
   }
   function safeUrl(u) { u = String(u == null ? '' : u).trim(); return /^https?:\/\//i.test(u) ? u : ''; }
+  // YouTube helpers (shared by the public pages and the admin panel)
+  function ytId(u) {
+    var m = String(u == null ? '' : u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{6,})/i);
+    return m ? m[1] : '';
+  }
+  // uploaded thumbnail first, otherwise YouTube's own thumbnail, otherwise '' (page shows a plain placeholder)
+  function videoThumb(v) {
+    var t = safeUrl(v && v.thumb_url); if (t) return t;
+    var id = ytId(v && v.yt_url);
+    return id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
+  }
+  function bnDigits(s) { return String(s == null ? '' : s).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'.charAt(d); }); }
   function fmtDate(iso) {
     if (!iso) return '';
     try { return new Date(iso).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' }); }
@@ -94,6 +109,7 @@
         console.error(e);
         var m = String((e && e.message) || ''), c = String((e && (e.code || e.status)) || ''), h = '';
         if (c === '42501' || /permission denied/i.test(m)) h = 'টেবিলের অনুমতি (GRANT) নেই — fix-grants.sql চালান।';
+        else if (c === 'PGRST125') h = 'config.js-এর SUPABASE_URL-এ শুধু https://xxxx.supabase.co থাকবে (শেষে /rest/v1 নয়)।';
         else if (c === 'PGRST205' || c === '42P01' || /does not exist|schema cache/i.test(m)) h = 'টেবিল পাওয়া যায়নি — supabase-schema.sql রান করা হয়েছে কিনা দেখুন।';
         else if (/invalid api key|jwt/i.test(m) || c === '401') h = 'API key ভুল — config.js পরীক্ষা করুন।';
         else if (/failed to fetch|network/i.test(m)) h = 'Supabase URL ভুল, প্রজেক্ট pause, অথবা ইন্টারনেট সমস্যা।';
@@ -163,6 +179,22 @@
   global.SiteDB = SiteDB;
   global.esc = esc;
   global.safeUrl = safeUrl;
+  global.ytId = ytId;
+  global.videoThumb = videoThumb;
+  global.bnDigits = bnDigits;
+
+  // Developer-credit e-mail is assembled here, so it is not sitting in the page source for spam bots to harvest.
+  function fillCredit() {
+    var els = document.querySelectorAll('.dev-mail');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], addr = (el.getAttribute('data-u') || '') + '@' + (el.getAttribute('data-d') || '');
+      var a = document.createElement('a'); a.href = 'mailto:' + addr; a.textContent = addr;
+      el.textContent = ''; el.appendChild(a);
+    }
+  }
+  if (global.document) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fillCredit); else fillCredit();
+  }
 
   // Deterrent only — real protection is Row Level Security on the server.
   if (cfg.PROTECT_SOURCE && global.document) {
