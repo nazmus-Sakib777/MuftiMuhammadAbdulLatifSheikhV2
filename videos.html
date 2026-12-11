@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Cinzel:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<title>ভিডিও বয়ান — মুফতি আব্দুল লতিফ শেখ</title>
+<style>
+:root{--em:#0a4a3a;--em2:#0d5c49;--emp:#e8f5f0;--gd:#c9a227;--gdl:#e4b84a;--bg:#f7f3ec;--bgd:#ede8df;--wh:#fff;--td:#1a1a2e;--tm:#3d3d56;--tl:#6b7280;--rad:14px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Serif Bengali',serif;background:var(--bg);color:var(--td);}
+.top-nav{background:var(--em);padding:.75rem 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.nav-brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;}
+.nav-emblem{width:36px;height:36px;background:linear-gradient(135deg,var(--gd),var(--gdl));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:1.1rem;color:var(--em);font-weight:700;}
+.nav-name{font-size:.8rem;font-weight:700;color:#fff;}
+.nav-links{display:flex;gap:.2rem;flex-wrap:wrap;}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;padding:.35rem .6rem;border-radius:7px;display:inline-block;}
+.nav-links a:hover,.nav-links a.act{background:rgba(201,162,39,.15);color:var(--gdl);}
+.page-hero{background:linear-gradient(135deg,var(--em),var(--em2));padding:2.5rem 0 1.75rem;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.4' stroke-opacity='0.12'%3E%3Cpolygon points='30,2 58,16 58,44 30,58 2,44 2,16'/%3E%3C/g%3E%3C/svg%3E");background-size:60px;}
+.ph-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.2em;color:var(--gdl);text-transform:uppercase;display:block;margin-bottom:.5rem;}
+.ph-title{font-size:clamp(1.4rem,4vw,2.1rem);font-weight:700;color:#fff;margin-bottom:.4rem;}
+.ph-sub{font-size:.84rem;color:rgba(255,255,255,.7);}
+.bc{background:var(--wh);padding:.5rem 0;border-bottom:1px solid var(--bgd);font-size:.74rem;}
+.bc a{color:var(--em);text-decoration:none;}
+.filter-section{padding:1.3rem 0;background:var(--wh);border-bottom:1px solid var(--bgd);}
+.filter-row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;}
+.fsearch{display:flex;align-items:center;gap:.5rem;background:var(--bg);border:1.5px solid var(--bgd);border-radius:10px;padding:.5rem .9rem;flex:1;min-width:180px;}
+.fsearch input{border:none;background:none;outline:none;font-size:.82rem;color:var(--td);width:100%;}
+.fsearch:focus-within{border-color:var(--gd);}
+.fselect{border:1.5px solid var(--bgd);border-radius:10px;padding:.48rem .75rem;font-size:.8rem;color:var(--td);background:var(--bg);outline:none;cursor:pointer;}
+.list-section{padding:2rem 0 3rem;}
+.count-bar{font-size:.8rem;color:var(--tl);margin-bottom:1.1rem;}
+.no-result{text-align:center;padding:2.5rem 1rem;color:var(--tl);}
+.no-result i{font-size:2.5rem;margin-bottom:.85rem;color:var(--bgd);}
+.chip{background:var(--emp);color:var(--em);padding:.12rem .65rem;border-radius:50px;font-size:.7rem;font-weight:600;display:inline-block;}
+.btn-main{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.5rem 1rem;border-radius:50px;font-size:.78rem;font-weight:600;cursor:pointer;border:none;background:linear-gradient(135deg,var(--em),var(--em2));color:var(--gdl);text-decoration:none;}
+.btn-main:hover{color:var(--gdl);box-shadow:0 4px 16px rgba(10,74,58,.38);}
+.btn-line{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.5rem 1rem;border-radius:50px;font-size:.78rem;font-weight:600;cursor:pointer;background:none;border:1.5px solid var(--bgd);color:var(--tm);text-decoration:none;}
+.btn-line:hover{border-color:var(--em);color:var(--em);}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:1rem;}
+.modal-bg.open{display:flex;}
+.modal-box{background:var(--wh);border-radius:var(--rad);width:100%;max-width:680px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.modal-header{background:linear-gradient(135deg,var(--em),var(--em2));padding:1.1rem 1.3rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.modal-header-title{font-size:.95rem;font-weight:700;color:#fff;line-height:1.5;}
+.modal-close{background:rgba(255,255,255,.15);border:none;width:28px;height:28px;border-radius:7px;color:#fff;cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.modal-body{padding:1.3rem;}
+.vcard{background:var(--wh);border-radius:var(--rad);overflow:hidden;box-shadow:0 3px 18px rgba(0,0,0,.07);border:1px solid rgba(0,0,0,.05);height:100%;cursor:pointer;transition:all .3s;display:flex;flex-direction:column;}
+.vcard:hover{transform:translateY(-5px);box-shadow:0 10px 34px rgba(10,74,58,.15);}
+.vthumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--em),#0d3328);overflow:hidden;}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.vplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;background:var(--gd);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--em);font-size:1.1rem;padding-left:3px;box-shadow:0 4px 20px rgba(0,0,0,.4);transition:transform .25s;}
+.vcard:hover .vplay{transform:translate(-50%,-50%) scale(1.1);}
+.vdur{position:absolute;bottom:.45rem;right:.45rem;background:rgba(0,0,0,.8);color:#fff;font-size:.7rem;padding:.1rem .45rem;border-radius:4px;}
+.vcb{padding:1rem 1.1rem;display:flex;flex-direction:column;flex:1;}
+.vtitle{font-size:.92rem;font-weight:700;color:var(--td);margin:.5rem 0;line-height:1.5;}
+.vmeta{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.7rem;color:var(--tl);margin-top:auto;}
+.player{position:relative;padding-bottom:56.25%;height:0;border-radius:10px;overflow:hidden;background:#000;}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.dev-credit{text-align:center;padding:1.1rem 1rem 1.5rem;font-size:.78rem;line-height:1.8;color:var(--tl);border-top:1px solid var(--bgd);background:var(--wh);}
+.dev-credit a{color:var(--em);text-decoration:none;font-weight:600;}
+.dev-credit a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<nav class="top-nav"><div class="container"><div class="nav-inner">
+  <a href="index.html" class="nav-brand"><div class="nav-emblem">م</div><span class="nav-name">মুফতি আব্দুল লতিফ শেখ</span></a>
+  <div class="nav-links"><a href="index.html">হোম</a><a href="articles.html">প্রবন্ধ</a><a href="books.html">বইসমূহ</a><a href="videos.html" class="act">ভিডিও</a><a href="fatwa-archive.html">দারুল ইফতা</a><a href="index.html#contact">যোগাযোগ</a></div>
+</div></div></nav>
+
+<div class="page-hero"><div class="container">
+  <span class="ph-label">মিডিয়া</span>
+  <h1 class="ph-title">ভিডিও বয়ান</h1>
+  <p class="ph-sub">বয়ান, আলোচনা ও প্রশ্নোত্তর পর্বের ভিডিওসমূহ</p>
+</div></div>
+<div class="bc"><div class="container"><a href="index.html">হোম</a> &rsaquo; <span>ভিডিও</span></div></div>
+
+<div class="filter-section"><div class="container"><div class="filter-row">
+  <div class="fsearch"><i class="fas fa-search" style="color:var(--tl);"></i><input type="text" id="vsearch" placeholder="ভিডিও খুঁজুন..." oninput="render()"></div>
+  <select class="fselect" id="vcat" onchange="render()"><option value="">সব বিভাগ</option></select>
+  <select class="fselect" id="vsort" onchange="render()"><option value="new">সর্বশেষ</option><option value="old">পুরনো প্রথমে</option><option value="popular">সর্বাধিক দেখা</option></select>
+</div></div></div>
+
+<div class="list-section"><div class="container">
+  <div class="count-bar" id="count-bar"></div>
+  <div class="row g-4" id="vid-grid"></div>
+</div></div>
+
+<div class="modal-bg" id="vid-modal" onclick="if(event.target===this)closeModal()"><div class="modal-box" id="modal-box"></div></div>
+
+<footer class="dev-credit">Developed by Muhammad Nazmus Sakib<br><span class="dev-mail" data-u="nazmus2202" data-d="gmail.com"></span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+let all=[];
+function init(){
+  all=(SiteDB.get().videos||[]).filter(v=>v.status==='published');
+  const cats=[...new Set(all.map(v=>v.category).filter(Boolean))];
+  document.getElementById('vcat').innerHTML='<option value="">সব বিভাগ</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  render();
+  const id=parseInt(new URLSearchParams(location.search).get('v'));
+  if(id) setTimeout(()=>openVideo(id),150);
+}
+function thumbHtml(v){
+  const th=videoThumb(v);
+  const img=th?`<img src="${esc(th)}" alt="" loading="lazy" onerror="this.style.display='none'">`:'';
+  const dur=v.duration?`<span class="vdur">${esc(bnDigits(v.duration))}</span>`:'';
+  return img+'<div class="vplay"><i class="fas fa-play"></i></div>'+dur;
+}
+function render(){
+  const q=document.getElementById('vsearch').value.toLowerCase(), cat=document.getElementById('vcat').value, sort=document.getElementById('vsort').value;
+  let d=all.filter(v=>(!cat||v.category===cat)&&(!q||((v.title||'')+(v.category||'')).toLowerCase().includes(q)));
+  if(sort==='old') d=[...d].reverse(); else if(sort==='popular') d=[...d].sort((a,b)=>(b.views||0)-(a.views||0));
+  document.getElementById('count-bar').textContent='মোট '+d.length+'টি ভিডিও পাওয়া গেছে';
+  if(!d.length){ document.getElementById('vid-grid').innerHTML='<div class="col-12"><div class="no-result"><i class="fas fa-video"></i><h4 style="font-size:.95rem;font-weight:600;color:var(--tm);margin-bottom:.5rem;">কোনো ভিডিও পাওয়া যায়নি</h4><p style="font-size:.82rem;">অন্য শব্দ দিয়ে অনুসন্ধান করুন</p></div></div>'; return; }
+  document.getElementById('vid-grid').innerHTML=d.map(v=>`
+    <div class="col-sm-6 col-lg-4"><div class="vcard" onclick="openVideo(${Number(v.id)})">
+      <div class="vthumb">${thumbHtml(v)}</div>
+      <div class="vcb">
+        ${v.category?`<div><span class="chip">${esc(v.category)}</span></div>`:''}
+        <h3 class="vtitle">${esc(v.title)}</h3>
+        <div class="vmeta"><span><i class="far fa-calendar me-1"></i>${esc(v.date||'')}</span><span><i class="fas fa-eye me-1"></i>${Number(v.views||0).toLocaleString('bn-BD')}</span></div>
+      </div>
+    </div></div>`).join('');
+}
+function openVideo(id){
+  const v=all.find(x=>x.id===id); if(!v) return;
+  SiteDB.incrementView('videos',id);
+  const vid=ytId(v.yt_url), link=safeUrl(v.yt_url);
+  document.getElementById('modal-box').innerHTML=`
+    <div class="modal-header"><div class="modal-header-title">${esc(v.title)}</div><button class="modal-close" onclick="closeModal()" aria-label="বন্ধ করুন"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      ${vid?`<div class="player"><iframe src="https://www.youtube.com/embed/${esc(vid)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+        :`<div style="background:var(--bg);border-radius:10px;padding:2rem;text-align:center;color:var(--tl);"><i class="fas fa-video-slash" style="font-size:2rem;display:block;margin-bottom:.5rem;"></i>এই ভিডিওর লিংক এখনো যোগ করা হয়নি</div>`}
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;font-size:.74rem;color:var(--tl);margin:1rem 0 .8rem;">${v.category?`<span class="chip">${esc(v.category)}</span>`:''}<span><i class="fas fa-eye me-1"></i>${Number(v.views||0).toLocaleString('bn-BD')} ভিউ</span>${v.duration?`<span><i class="far fa-clock me-1"></i>${esc(bnDigits(v.duration))}</span>`:''}</div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+        ${link?`<a class="btn-main" href="${esc(link)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i> YouTube-এ দেখুন</a>`:''}
+        <button class="btn-line" onclick="shareVid(${Number(v.id)})"><i class="fas fa-share-alt"></i> শেয়ার</button>
+      </div>
+    </div>`;
+  document.getElementById('vid-modal').classList.add('open');
+}
+// Removing the modal content destroys the <iframe>, so the video STOPS (hiding it would keep the sound playing).
+function closeModal(){ document.getElementById('vid-modal').classList.remove('open'); document.getElementById('modal-box').innerHTML=''; }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+function shareVid(id){
+  const url=location.origin+location.pathname+'?v='+id;
+  if(navigator.share){ navigator.share({title:'ভিডিও',url}).catch(()=>{}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(()=>alert('লিংক কপি হয়েছে!'),()=>{}); }
+}
+SiteDB.init().then(init);
+</script>
+</body>
+</html>
